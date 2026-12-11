@@ -27,8 +27,8 @@ export const viewport: Viewport = {
   width: 'device-width',
   colorScheme: 'light dark',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#09090b' },
+    { media: '(prefers-color-scheme: light)', color: '#fcfcfd' },
+    { media: '(prefers-color-scheme: dark)', color: '#141418' },
   ],
 };
 
@@ -119,8 +119,9 @@ export default async function LocaleLayout({
           enableSystem
           disableTransitionOnChange>
           <NextIntlClientProvider>
+            <div className="page-ambient" aria-hidden="true" />
             <EasterEgg />
-            <div className="flex min-h-screen flex-col">
+            <div className="relative z-10 flex min-h-screen flex-col">
               <Navbar />
               <main className="flex-1">{children}</main>
               <Footer />
