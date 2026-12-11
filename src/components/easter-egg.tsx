@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
+import { useSecrets } from './secrets/secrets-provider';
 
 const KONAMI_CODE = [
   'ArrowUp',
@@ -15,9 +16,24 @@ const KONAMI_CODE = [
   'a',
 ];
 
-export function EasterEgg() {
-  const [activated, setActivated] = useState(false);
+const SIGNATURE = String.raw`
+       _
+  __ _| | _____  __
+ / _' | |/ _ \ \/ /
+| (_| | |  __/>  <
+ \__,_|_|\___/_/\_\
+`;
 
+declare global {
+  interface Window {
+    alex?: () => string;
+  }
+}
+
+export function EasterEgg() {
+  const { unlock } = useSecrets();
+
+  // Konami code toggles terminal mode for the whole site.
   useEffect(() => {
     let index = 0;
 
@@ -25,8 +41,9 @@ export function EasterEgg() {
       if (e.key === KONAMI_CODE[index]) {
         index++;
         if (index === KONAMI_CODE.length) {
-          setActivated((prev) => !prev);
           index = 0;
+          const enabled = document.documentElement.classList.toggle('terminal');
+          if (enabled) unlock('konami');
         }
       } else {
         index = e.key === KONAMI_CODE[0] ? 1 : 0;
@@ -34,17 +51,26 @@ export function EasterEgg() {
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    document.body.classList.toggle('font-mono', activated);
-
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activated]);
+  }, [unlock]);
 
+  // Console signature, plus a function for the curious.
   useEffect(() => {
+    window.alex = () => {
+      unlock('console');
+      return 'You found me. Next: try the ⌘K palette and type "sudo".';
+    };
+
     console.log(
-      '%cPssst... Try the Konami code!',
+      `%c${SIGNATURE}%c\nCurious? Call alex() to say hi.`,
+      'color: #6b70c9; font-family: monospace;',
       'color: #888; font-size: 12px;',
     );
-  }, []);
+
+    return () => {
+      delete window.alex;
+    };
+  }, [unlock]);
 
   return null;
 }
