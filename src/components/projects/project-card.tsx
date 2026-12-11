@@ -20,13 +20,13 @@ const projectDetails: Record<
   string,
   {
     icon: typeof CodeXml;
-    description?: 'portfolio' | 'marp' | 'piano';
+    description?: 'typst' | 'marp' | 'piano';
   }
 > = {
-  Portfolio: { icon: PanelsTopLeft, description: 'portfolio' },
+  Portfolio: { icon: PanelsTopLeft },
   'marp-collab': { icon: Presentation, description: 'marp' },
   'piano-esp-mqtt': { icon: Piano, description: 'piano' },
-  'whs-typst-templates': { icon: FileText },
+  'whs-typst-templates': { icon: FileText, description: 'typst' },
   'piano-practice': { icon: Piano },
   dotfiles: { icon: Terminal },
   astronvim_config: { icon: Terminal },
@@ -40,9 +40,11 @@ const projectDetails: Record<
 export function ProjectCard({
   project,
   featured = false,
+  onTopic,
 }: {
   project: Project;
   featured?: boolean;
+  onTopic?: (topic: string) => void;
 }) {
   const t = useTranslations('pages.projects');
   const details = projectDetails[project.name];
@@ -56,11 +58,13 @@ export function ProjectCard({
         <div className="flex items-center gap-1.5">
           <h3 className="text-[17px] font-semibold tracking-tight wrap-anywhere">
             <a
-              className="transition-colors group-hover:text-primary after:absolute after:inset-0 focus-visible:text-primary"
+              className="transition-colors after:absolute after:inset-0 hover:text-primary focus-visible:text-primary"
               href={project.url}
               target="_blank"
               rel="noopener noreferrer">
-              {project.name}
+              {featured && details?.description
+                ? t(`names.${details.description}`)
+                : project.name}
             </a>
           </h3>
           {!featured && project.homepage && (
@@ -79,11 +83,16 @@ export function ProjectCard({
             ? t(details.description)
             : project.description}
         </p>
-        {!featured && project.topics.length > 0 && (
+        {onTopic && project.topics.length > 0 && (
           <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-primary">
             {project.topics.map((topic) => (
               <li key={topic} className="wrap-anywhere">
-                #{topic}
+                <button
+                  type="button"
+                  className="relative z-10 py-1 underline-offset-2 hover:underline"
+                  onClick={() => onTopic(topic)}>
+                  #{topic}
+                </button>
               </li>
             ))}
           </ul>

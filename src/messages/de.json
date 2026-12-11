@@ -53,9 +53,15 @@
       "website": "Website von {project}",
       "repos": "Repositories",
       "search": "Projekte durchsuchen",
-      "portfolio": "Meine Website mit Next.js, Tailwind und shadcn/ui.",
-      "marp": "Ein gemeinsamer Editor für Marp-Präsentationen in Echtzeit.",
-      "piano": "Mein Klavier sendet Akkorde per MQTT an Home Assistant."
+      "marp": "Gemeinsam Markdown-Folien schreiben, live ansehen und mit Git synchronisieren.",
+      "piano": "Ein ESP32 erkennt die Akkorde auf meinem Yamaha P-115 und steuert das Licht über Home Assistant.",
+      "names": {
+        "piano": "Klavier als Lichtschalter",
+        "marp": "MarpCollab",
+        "typst": "Typst-Vorlagen für die WH"
+      },
+      "typst": "Inoffizielle Vorlagen für Haus- und Abschlussarbeiten an der Westfälischen Hochschule.",
+      "clear": "Suche löschen"
     },
     "guestbook": {
       "title": "Gästebuch",

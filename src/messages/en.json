@@ -53,9 +53,15 @@
       "website": "Visit {project} website",
       "repos": "Repositories",
       "search": "Search projects",
-      "portfolio": "My personal site, built with Next.js, Tailwind and shadcn/ui.",
-      "marp": "A real-time collaborative editor for Marp presentations.",
-      "piano": "Sends the chords I play on my piano to Home Assistant via MQTT."
+      "marp": "Write Markdown slides together, preview edits live and sync the deck with Git.",
+      "piano": "An ESP32 reads chords from my Yamaha P-115 and switches the lights via Home Assistant.",
+      "names": {
+        "piano": "Piano light switch",
+        "marp": "MarpCollab",
+        "typst": "WHS Typst templates"
+      },
+      "typst": "Unofficial thesis and assignment templates for my university, Westfälische Hochschule.",
+      "clear": "Clear search"
     },
     "guestbook": {
       "title": "Guestbook",

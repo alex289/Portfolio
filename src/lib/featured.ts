@@ -3,13 +3,13 @@ import type { Project } from './github';
 // Keep the homepage useful when the GitHub API is unavailable.
 export const featured: Project[] = [
   {
-    name: 'Portfolio',
-    url: 'https://github.com/alex289/Portfolio',
-    homepage: 'https://alexanderkonietzko.com',
+    name: 'piano-esp-mqtt',
+    url: 'https://github.com/alex289/piano-esp-mqtt',
+    homepage: '',
     description:
-      'My personal site, built with Next.js, shadcn/ui, Drizzle and Better Auth.',
-    language: { name: 'TypeScript', color: '#3178c6' },
-    topics: ['nextjs', 'shadcn-ui', 'drizzle', 'better-auth'],
+      'An ESP32 that listens to my piano and sends the chords I play to Home Assistant over MQTT.',
+    language: { name: 'C', color: '#555555' },
+    topics: [],
     stargazerCount: null,
   },
   {
@@ -23,13 +23,13 @@ export const featured: Project[] = [
     stargazerCount: null,
   },
   {
-    name: 'piano-esp-mqtt',
-    url: 'https://github.com/alex289/piano-esp-mqtt',
-    homepage: '',
+    name: 'whs-typst-templates',
+    url: 'https://github.com/alex289/whs-typst-templates',
+    homepage: 'https://typst.app/universe/search?q=modern-whs',
     description:
-      'An ESP32 that listens to my piano and sends the chords I play to Home Assistant over MQTT.',
-    language: { name: 'C', color: '#555555' },
-    topics: [],
+      'Unofficial Typst thesis and assignment templates for Westfälische Hochschule.',
+    language: { name: 'Typst', color: '#239dad' },
+    topics: ['template', 'typst', 'whs'],
     stargazerCount: null,
   },
 ];
