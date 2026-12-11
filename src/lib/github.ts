@@ -1,3 +1,5 @@
+import { cacheLife } from 'next/cache';
+
 export type Stats = {
   stars: number;
   totalCommits: number;
@@ -102,8 +104,10 @@ type RepoResponse = {
 };
 
 export const getStats = async () => {
+  'use cache';
+  cacheLife('hours');
+
   const statsResponse = await fetch('https://api.github.com/graphql', {
-    next: { revalidate: 3600 }, // 1 hour
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -239,10 +243,12 @@ const scoreRepo = (repo: RepoNode, newestPush: number) => {
 };
 
 export const getProjects = async (limit = 6) => {
+  'use cache';
+  cacheLife('hours');
+
   const login = process.env.GITHUB_USERNAME;
 
   const reposResponse = await fetch('https://api.github.com/graphql', {
-    next: { revalidate: 3600 }, // 1 hour
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
