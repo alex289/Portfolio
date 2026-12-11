@@ -75,7 +75,7 @@ export function UserInfo({ user }: { user: User }) {
     router.refresh();
   }
   return (
-    <div className="flex items-center justify-between">
+    <div className="flex flex-wrap items-center justify-between gap-2 wrap-anywhere">
       <div className="flex items-center gap-2 text-sm text-muted-foreground">
         <Blobatar
           name={user.name}

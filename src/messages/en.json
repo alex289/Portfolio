@@ -66,8 +66,12 @@
         "submit": "Submit",
         "error": {
           "title": "Could not submit message",
-          "rate-limit": "You can only post 3 messages every 10 minutes."
-        }
+          "rate-limit": "You can only post 3 messages every 10 minutes.",
+          "failed": "Your draft is still here. Please try again.",
+          "invalid": "Write a message of up to 500 characters."
+        },
+        "pending": "Posting…",
+        "success": "Your message is in the guestbook."
       },
       "auth": {
         "sign-in-prompt": "Please sign in to leave a message.",

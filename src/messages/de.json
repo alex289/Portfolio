@@ -66,8 +66,12 @@
         "submit": "Senden",
         "error": {
           "title": "Nachricht konnte nicht gesendet werden",
-          "rate-limit": "Du kannst nur 3 Nachrichten alle 10 Minuten senden."
-        }
+          "rate-limit": "Du kannst nur 3 Nachrichten alle 10 Minuten senden.",
+          "failed": "Dein Text ist noch da. Bitte versuche es erneut.",
+          "invalid": "Schreibe eine Nachricht mit bis zu 500 Zeichen."
+        },
+        "pending": "Wird gesendet…",
+        "success": "Dein Eintrag wurde veröffentlicht."
       },
       "auth": {
         "sign-in-prompt": "Bitte melde dich an, um eine Nachricht zu hinterlassen.",

@@ -41,7 +41,7 @@ export function GuestbookMessages({ messages }: { messages: Message[] }) {
                 })}
               </span>
             </div>
-            <p className="mt-2 leading-relaxed wrap-anywhere text-muted-foreground">
+            <p className="mt-2 leading-relaxed wrap-anywhere whitespace-pre-wrap text-muted-foreground">
               {msg.body}
             </p>
           </div>
