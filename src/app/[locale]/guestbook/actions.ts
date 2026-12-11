@@ -4,7 +4,7 @@ import { and, count, desc, eq, gte } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 import { headers } from 'next/headers';
 import { auth } from '@/lib/auth';
-import { db } from '@/lib/db';
+import { getDb } from '@/lib/db';
 import { guestbook } from '@/lib/db/schema';
 import { z } from 'zod';
 import { routing } from '@/i18n/routing';
@@ -14,7 +14,7 @@ export async function getMessages() {
     headers: await headers(),
   });
 
-  const entries = await db
+  const entries = await getDb()
     .select()
     .from(guestbook)
     .orderBy(desc(guestbook.created_at))
@@ -40,7 +40,7 @@ export async function getMessages() {
   }));
 }
 
-const messageSchema = z.string().min(1).max(500);
+const messageSchema = z.string().trim().min(1).max(500);
 
 const RATE_LIMIT_MAX = 3;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
@@ -54,6 +54,14 @@ export async function createMessage(formData: FormData) {
     throw new Error('Unauthorized');
   }
 
+  // Form submissions use CRLF, while the textarea counts each newline once.
+  const raw = formData.get('message');
+  const message = messageSchema.safeParse(
+    typeof raw === 'string' ? raw.replace(/\r\n?/g, '\n') : raw,
+  );
+  if (!message.success) return { error: 'invalid' } as const;
+
+  const db = getDb();
   const windowStart = new Date(Date.now() - RATE_LIMIT_WINDOW_MS);
   const [{ value: recentCount }] = await db
     .select({ value: count() })
@@ -66,20 +74,13 @@ export async function createMessage(formData: FormData) {
     );
 
   if (recentCount >= RATE_LIMIT_MAX) {
-    throw new Error('RATE_LIMIT_EXCEEDED');
-  }
-
-  const message = formData.get('message');
-  const validationResult = messageSchema.safeParse(message);
-
-  if (!validationResult.success) {
-    throw new Error(validationResult.error.message);
+    return { error: 'rate-limit' } as const;
   }
 
   await db.insert(guestbook).values({
     email: session.user.email,
     created_by: session.user.name,
-    body: validationResult.data.trim(),
+    body: message.data,
   });
 
   for (const lang of routing.locales) {
@@ -96,7 +97,7 @@ export async function deleteMessage(id: string) {
     throw new Error('Unauthorized');
   }
 
-  const entryResult = await db
+  const entryResult = await getDb()
     .select()
     .from(guestbook)
     .where(eq(guestbook.id, id))
@@ -115,7 +116,7 @@ export async function deleteMessage(id: string) {
     throw new Error('Unauthorized');
   }
 
-  await db.delete(guestbook).where(eq(guestbook.id, id));
+  await getDb().delete(guestbook).where(eq(guestbook.id, id));
 
   for (const lang of routing.locales) {
     revalidatePath(`/${lang}/guestbook`, 'page');

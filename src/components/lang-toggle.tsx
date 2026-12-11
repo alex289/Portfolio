@@ -1,6 +1,6 @@
 'use client';
 
-import { LanguagesIcon } from 'lucide-react';
+import { Globe, ChevronDown, Check } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -9,11 +9,13 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Locale } from 'next-intl';
+import { type Locale, useLocale, useTranslations } from 'next-intl';
 import { usePathname, useRouter } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 
 export function LanguageToggle() {
+  const current = useLocale();
+  const t = useTranslations('layout.navigation');
   const pathname = usePathname();
   const router = useRouter();
 
@@ -25,9 +27,10 @@ export function LanguageToggle() {
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          <Button variant="outline" size="icon">
-            <LanguagesIcon className="h-[1.2rem] w-[1.2rem]" />
-            <span className="sr-only">Toggle language</span>
+          <Button variant="ghost" aria-label={t('language')}>
+            <Globe className="size-4.5" />
+            {current.toUpperCase()}
+            <ChevronDown className="size-3.5" />
           </Button>
         }
       />
@@ -37,7 +40,8 @@ export function LanguageToggle() {
             key={locale}
             onClick={() => setLanguage(locale)}
             data-umami-event="language-switcher-click">
-            {locale.toUpperCase()}
+            {locale === 'de' ? 'Deutsch' : 'English'}
+            {locale === current && <Check className="ml-auto" />}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

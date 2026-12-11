@@ -5,5 +5,8 @@ import { neon } from '@neondatabase/serverless';
 
 import * as schema from './schema';
 
-const sql = neon(process.env.POSTGRES_URL!);
-export const db = drizzle(sql, { schema });
+export function getDb() {
+  const url = process.env.POSTGRES_URL;
+  if (!url) throw new Error('Guestbook database is not configured');
+  return drizzle(neon(url), { schema });
+}
