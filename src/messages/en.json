@@ -102,7 +102,11 @@
       "sign": "Sign guestbook",
       "play-piano": "Play piano",
       "close-piano": "Close piano",
-      "no-audio": "Audio is unavailable."
+      "no-audio": "Audio is unavailable.",
+      "light-on": "Turn the light on",
+      "light-off": "Turn the light off",
+      "c-major": "C major",
+      "f-minor": "F minor"
     },
     "privacy": {
       "title": "Privacy Policy",

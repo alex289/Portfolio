@@ -102,7 +102,11 @@
       "sign": "Eintrag schreiben",
       "play-piano": "Klavier spielen",
       "close-piano": "Klavier schließen",
-      "no-audio": "Audio ist nicht verfügbar."
+      "no-audio": "Audio ist nicht verfügbar.",
+      "light-on": "Licht einschalten",
+      "light-off": "Licht ausschalten",
+      "c-major": "C-Dur",
+      "f-minor": "f-Moll"
     },
     "privacy": {
       "title": "Datenschutzerklärung",
