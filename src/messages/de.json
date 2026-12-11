@@ -7,42 +7,60 @@
       "home": "Startseite",
       "about": "Über mich",
       "projects": "Projekte",
-      "guestbook": "Gästebuch"
+      "guestbook": "Gästebuch",
+      "palette": "Befehlspalette öffnen",
+      "language": "Auf Englisch wechseln",
+      "menu": "Menü öffnen"
     },
     "footer": {
       "rights": "Alle Rechte vorbehalten.",
       "privacy": "Datenschutz",
-      "imprint": "Impressum"
+      "imprint": "Impressum",
+      "piano": "Kleines Klavier",
+      "secrets": "Geheimnisse {found}/{total}"
     }
   },
   "pages": {
     "about": {
       "title": "Über mich",
-      "bio": "Hallo, ich bin Alex. Ich bin {age} Jahre alt und komme aus Nordrhein-Westfalen, Deutschland.<br></br><br></br> Ich arbeite als Werksstudent Softwareentwickler bei <netgo>netgo</netgo>. Nebenher studiere ich im Master Informatik – Intelligente Systeme an der <wh>Westfälischen Hochschule</wh>.<br></br><br></br> In meiner Freizeit spiele ich Klavier und trainiere Jiu Jitsu wo ich den 1. Dan habe und außerdem Jugendtrainer bin.<br></br><br></br>Außerdem arbeite ich an meinem eigenen Smart Home mit Home Assistant. Mein Traum ist es, daraus ein autonomes, intelligentes System zu machen, das sich selbstständig durch KI regelt.",
-      "netgo-description": "IT-Dienstleistungsunternehmen und Managed Service Provider aus Deutschland.",
-      "netgo-link": "netgo.de besuchen",
-      "wh-description": "Fachhochschule in Nordrhein-Westfalen mit diversen Bachelor- und Masterstudiengängen.",
-      "wh-link": "w-hs.de besuchen",
+      "bio-1": "Hallo, ich bin Alex. Ich bin <counter>{age} Jahre alt</counter> und komme aus Nordrhein-Westfalen.",
+      "bio-2": "Ich arbeite als Werkstudent in der Softwareentwicklung bei <netgo>netgo</netgo>. Nebenher studiere ich im Master Informatik – Intelligente Systeme an der <wh>Westfälischen Hochschule</wh>.",
+      "bio-3": "In meiner Freizeit spiele ich Klavier und trainiere Jiu Jitsu, wo ich den 1. Dan habe und Jugendtrainer bin. Außerdem baue ich an meinem Smart Home mit Home Assistant. Der Traum: ein autonomes System, das sich selbst durch KI regelt.",
+      "age-seconds": "≈ {seconds} Sekunden, Tendenz steigend",
+      "experienceTitle": "Erfahrung",
+      "netgo-role": "Werkstudent Softwareentwicklung",
+      "netgo-org": "netgo – IT-Dienstleister und Managed Service Provider",
+      "wh-role": "M.Sc. Informatik – Intelligente Systeme",
+      "wh-org": "Westfälische Hochschule",
       "skillsTitle": "Fähigkeiten",
       "languages": "Sprachen",
       "frameworks": "Frameworks & Bibliotheken",
       "tools": "Tools & Plattformen",
-      "experienceTitle": "Erfahrung",
-      "my-projects": "Meine Projekte"
+      "offTitle": "Abseits der Tastatur",
+      "piano": "Klavier",
+      "piano-text": "Geübt wird mit einem selbstgebauten MIDI-Trainer.",
+      "jiujitsu": "Jiu Jitsu",
+      "jiujitsu-text": "1. Dan, und ich trainiere die Jugendgruppe.",
+      "smarthome": "Smart Home",
+      "smarthome-text": "Home Assistant, langsam auf dem Weg zur Autonomie.",
+      "my-projects": "Sieh dir an, was ich gebaut habe"
     },
     "projects": {
       "title": "Projekte",
-      "description": "Überblick über meine GitHub-Projekte und Statistiken.",
+      "description": "Dinge, die ich gebaut habe, meistens weil ich sie selbst brauchte. Live von GitHub.",
       "no-projects": "Keine Projekte gefunden.",
-      "all-repos": "Alle Repositories",
+      "no-match": "Keine Projekte passen zu deinem Filter.",
+      "all-repos": "Alle Repositories auf GitHub",
+      "filter": "Nach Sprache filtern",
+      "all": "Alle",
+      "search": "Projekte durchsuchen",
+      "website": "Website",
       "stats": {
-        "title": "Meine GitHub Statistiken",
-        "stars": "Anzahl Sterne",
-        "commits": "Anzahl Commits",
-        "prs": "PRs Insgesamt",
-        "issues": "Anzahl Issues",
+        "stars": "Sterne erhalten",
+        "commits": "Commits",
+        "prs": "Pull Requests",
         "contributed": "Beigetragen zu",
-        "top-languages": "Meist benutzte Sprachen"
+        "top-languages": "Meistgenutzte Sprachen"
       }
     },
     "guestbook": {
@@ -51,11 +69,13 @@
       "no-messages": "Noch keine Nachrichten.",
       "form": {
         "placeholder": "Schreibe deine Nachricht hier...",
-        "submit": "Senden",
+        "submit": "Ins Gästebuch eintragen",
         "error": {
           "title": "Nachricht konnte nicht gesendet werden",
           "rate-limit": "Du kannst nur 3 Nachrichten alle 10 Minuten senden."
-        }
+        },
+        "label": "Nachricht",
+        "rate-hint": "3 Nachrichten pro 10 Minuten"
       },
       "auth": {
         "sign-in-prompt": "Bitte melde dich an, um eine Nachricht zu hinterlassen.",
@@ -63,16 +83,24 @@
         "sign-in-google": "Mit Google anmelden",
         "signed-in-as": "Angemeldet als",
         "sign-out": "Abmelden"
-      }
+      },
+      "delete": "Nachricht löschen"
     },
     "home": {
       "no-projects": "Keine Projekte gefunden.",
-      "more-projects": "Weitere Projekte",
-      "greeting": "Hi, ich bin",
       "name": "Alexander Konietzko",
-      "title": "Softwareentwickler und Informatikstudent",
-      "tagline": "Meistens TypeScript und C#, manchmal Go oder Rust, aber am liebsten Dinge, die ich selbst täglich benutze.",
-      "projects": "Projekte"
+      "eyebrow": "Nordrhein-Westfalen · Softwareentwickler · M.Sc.-Student",
+      "tagline": "Ich baue Software, die ich selbst jeden Tag benutze – meistens TypeScript und C#, manchmal Go oder Rust.",
+      "see-projects": "Projekte ansehen",
+      "portrait-hint": "klick mich",
+      "work": "Arbeit",
+      "work-text": "Werkstudent Softwareentwicklung bei <netgo>netgo</netgo>",
+      "study": "Studium",
+      "study-text": "M.Sc. Informatik – Intelligente Systeme, <wh>Westfälische Hochschule</wh>",
+      "off": "Abseits der Tastatur",
+      "off-text": "Klavier, Jiu Jitsu (1. Dan, Jugendtrainer) und ein Smart Home, das sich eines Tages selbst steuern soll",
+      "selected-projects": "Ausgewählte Projekte",
+      "all-projects": "Alle Projekte"
     },
     "privacy": {
       "title": "Datenschutzerklärung",
@@ -80,9 +108,12 @@
       "intro": "Diese Datenschutzerklärung erläutert, wie personenbezogene Daten beim Besuch dieser Website erhoben, verwendet und geschützt werden."
     },
     "not-found": {
-      "title": "Seite nicht gefunden",
-      "description": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
-      "back-home": "Zur Startseite"
+      "eyebrow": "Fehler 404",
+      "title": "Diese Seite existiert nicht.",
+      "description": "Vielleicht wurde sie verschoben, vielleicht gab es sie nie. Die Shell ist übrigens echt. Tippe <code>help</code>.",
+      "back-home": "Zur Startseite",
+      "terminal": "Terminal",
+      "input": "Shell-Befehl"
     },
     "error": {
       "title": "Etwas ist schiefgelaufen",
@@ -100,5 +131,37 @@
       "links-title": "Haftung für Links",
       "links": "Diese Website enthält Links zu externen Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Deshalb kann für diese fremden Inhalte keine Gewähr übernommen werden. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich."
     }
+  },
+  "secrets": {
+    "found": "Geheimnis gefunden: {name}",
+    "progress": "{found} von {total} Geheimnissen gefunden",
+    "all-found": "Alle Geheimnisse gefunden. Hinterlass eine Nachricht im Gästebuch!",
+    "names": {
+      "palette": "sudo",
+      "lights": "Smart Home",
+      "piano": "Für Elise",
+      "konami": "Terminal-Modus",
+      "shell": "Versteckte Shell",
+      "portrait": "Ippon",
+      "console": "Konsole"
+    },
+    "lights-takeover": "Ungewöhnliches Schalten erkannt. Dein Smart Home übernimmt.",
+    "ippon": "Ippon!"
+  },
+  "palette": {
+    "title": "Befehlspalette",
+    "placeholder": "Befehl eingeben oder suchen…",
+    "go-to": "Gehe zu",
+    "actions": "Aktionen",
+    "secret": "Geheime Befehle · {found} von {total} gefunden",
+    "toggle-theme": "Licht umschalten",
+    "switch-language": "Switch to English",
+    "hire": "Öffnet einen E-Mail-Entwurf. Mutig. Gefällt mir.",
+    "lights": "Übergib das Haus an das Smart Home.",
+    "locked-piano": "Noch nicht gefunden. Probier das Klavier im Footer.",
+    "locked-konami": "Noch nicht gefunden. Manches öffnet sich nur mit einem Code.",
+    "empty": "Keine Ergebnisse.",
+    "move": "bewegen",
+    "run": "ausführen"
   }
 }

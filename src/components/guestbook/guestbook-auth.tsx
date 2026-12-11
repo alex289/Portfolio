@@ -23,7 +23,7 @@ export function SignInButtons() {
   }, []);
 
   return (
-    <div className="flex flex-col items-center gap-4 rounded-lg border border-border p-8">
+    <div className="flex flex-col items-center gap-4 rounded-2xl border bg-card p-8 text-center">
       <p className="text-muted-foreground">{t('sign-in-prompt')}</p>
       <div className="flex flex-col gap-3 md:flex-row">
         <Button
@@ -74,20 +74,24 @@ export function UserInfo({ user }: { user: User }) {
     router.refresh();
   }
   return (
-    <div className="flex items-center justify-between">
-      <div className="flex items-center gap-2 text-sm text-muted-foreground">
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex items-center gap-2.5 text-sm text-muted-foreground">
         <Blobatar
           name={user.name}
           animate="always"
-          className="size-10 shrink-0"
+          className="size-8 shrink-0"
         />
         <span>
           {t('signed-in-as')}{' '}
-          <strong className="text-foreground">{user.name}</strong>
+          <span className="font-medium text-foreground">{user.name}</span>
         </span>
       </div>
-      <Button variant="ghost" size="sm" onClick={async () => await logOut()}>
-        <LogOut className="mr-2" />
+      <Button
+        variant="ghost"
+        size="sm"
+        className="text-muted-foreground"
+        onClick={async () => await logOut()}>
+        <LogOut />
         {t('sign-out')}
       </Button>
     </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import { Blobatar } from '@blobatar/react';
-import { useFormatter } from 'next-intl';
+import { useFormatter, useTranslations } from 'next-intl';
 import { Button } from '../ui/button';
 import { Trash2 } from 'lucide-react';
 import { deleteMessage } from '@/app/[locale]/guestbook/actions';
@@ -17,20 +17,25 @@ type Message = {
 
 export function GuestbookMessages({ messages }: { messages: Message[] }) {
   const format = useFormatter();
+  const t = useTranslations('pages.guestbook');
 
   return (
-    <div className="flex flex-col gap-3 space-y-4">
+    <ol className="border-t">
       {messages.map((msg) => (
-        <div key={msg.id} className="flex gap-3">
+        <li
+          key={msg.id}
+          className="grid grid-cols-[40px_minmax(0,1fr)_auto] gap-3.5 border-b py-5">
           <Blobatar
             name={msg.createdBy}
             animate="hover"
             className="size-10 shrink-0"
           />
-          <div className="min-w-0 flex-1">
-            <div className="flex items-baseline gap-2">
-              <span className="text-sm font-medium">{msg.createdBy}</span>
-              <span className="text-xs text-muted-foreground">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-baseline gap-x-2">
+              <span className="font-medium">{msg.createdBy}</span>
+              <time
+                dateTime={new Date(msg.createdAt).toISOString()}
+                className="font-mono text-xs text-muted-foreground">
                 {format.dateTime(msg.createdAt, {
                   year: 'numeric',
                   month: 'short',
@@ -38,22 +43,24 @@ export function GuestbookMessages({ messages }: { messages: Message[] }) {
                   hour: 'numeric',
                   minute: 'numeric',
                 })}
-              </span>
+              </time>
             </div>
-            <p className="mt-0.5 text-sm wrap-break-word text-muted-foreground">
+            <p className="mt-1 wrap-break-word text-secondary-foreground/90">
               {msg.body}
             </p>
           </div>
           {msg.isOwn ? (
             <Button
-              variant="destructive"
-              size="sm"
+              variant="ghost"
+              size="icon-sm"
+              aria-label={t('delete')}
+              className="text-muted-foreground hover:text-destructive"
               onClick={async () => await deleteMessage(msg.id)}>
-              <Trash2 className="h-4 w-4" />
+              <Trash2 />
             </Button>
           ) : null}
-        </div>
+        </li>
       ))}
-    </div>
+    </ol>
   );
 }

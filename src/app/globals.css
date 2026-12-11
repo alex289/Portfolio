@@ -48,72 +48,72 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.51 0.23 277);
-  --primary-foreground: oklch(0.96 0.02 272);
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --background: #fbfbfa;
+  --foreground: #16161d;
+  --card: #ffffff;
+  --card-foreground: #16161d;
+  --popover: #ffffff;
+  --popover-foreground: #16161d;
+  --primary: #4a50b0;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f2f4;
+  --secondary-foreground: #16161d;
+  --muted: #f2f2f4;
+  --muted-foreground: #5e5e6a;
+  --accent: #ecedf8;
+  --accent-foreground: #2f3482;
   --destructive: oklch(0.58 0.22 27);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: #e6e6ea;
+  --input: #e6e6ea;
+  --ring: #4a50b0;
   --chart-1: oklch(0.79 0.1 275);
   --chart-2: oklch(0.68 0.16 277);
   --chart-3: oklch(0.59 0.2 277);
   --chart-4: oklch(0.51 0.23 277);
   --chart-5: oklch(0.46 0.21 277);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.51 0.23 277);
-  --sidebar-primary-foreground: oklch(0.96 0.02 272);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: #fbfbfa;
+  --sidebar-foreground: #16161d;
+  --sidebar-primary: #4a50b0;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ecedf8;
+  --sidebar-accent-foreground: #2f3482;
+  --sidebar-border: #e6e6ea;
+  --sidebar-ring: #4a50b0;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.59 0.2 277);
-  --primary-foreground: oklch(0.96 0.02 272);
-  --secondary: oklch(0.274 0.006 286.033);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.371 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: #0f0f13;
+  --foreground: #ededf0;
+  --card: #16161c;
+  --card-foreground: #ededf0;
+  --popover: #16161c;
+  --popover-foreground: #ededf0;
+  --primary: #a3a7f0;
+  --primary-foreground: #0f0f13;
+  --secondary: #1e1e25;
+  --secondary-foreground: #ededf0;
+  --muted: #1e1e25;
+  --muted-foreground: #9a9aa6;
+  --accent: #23243a;
+  --accent-foreground: #c9cbf7;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --border: #26262e;
+  --input: #2e2e37;
+  --ring: #a3a7f0;
   --chart-1: oklch(0.79 0.1 275);
   --chart-2: oklch(0.68 0.16 277);
   --chart-3: oklch(0.59 0.2 277);
   --chart-4: oklch(0.51 0.23 277);
   --chart-5: oklch(0.46 0.21 277);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.68 0.16 277);
-  --sidebar-primary-foreground: oklch(0.96 0.02 272);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar: #0f0f13;
+  --sidebar-foreground: #ededf0;
+  --sidebar-primary: #a3a7f0;
+  --sidebar-primary-foreground: #0f0f13;
+  --sidebar-accent: #23243a;
+  --sidebar-accent-foreground: #c9cbf7;
+  --sidebar-border: #26262e;
+  --sidebar-ring: #a3a7f0;
 }
 
 @layer base {
@@ -129,170 +129,45 @@
   }
 }
 
-@property --holo-x {
-  syntax: '<number>';
-  initial-value: 0.5;
-  inherits: true;
+/* Konami code easter egg: the whole site becomes a terminal. */
+html.terminal body {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
 }
-@property --holo-y {
-  syntax: '<number>';
-  initial-value: 0.5;
-  inherits: true;
+html.terminal * {
+  border-radius: 0 !important;
 }
-@property --holo-active {
-  syntax: '<number>';
-  initial-value: 0;
-  inherits: true;
+html.terminal ::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 
-@layer components {
-  .holo-card {
-    --holo-mx: calc(var(--holo-x) * 100%);
-    --holo-my: calc(var(--holo-y) * 100%);
-    perspective: 900px;
-    transition:
-      --holo-x 0.6s ease-out,
-      --holo-y 0.6s ease-out,
-      --holo-active 0.5s ease-out;
+@keyframes ippon {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.9);
   }
-
-  .holo-card[data-active='true'] {
-    transition: --holo-active 0.2s ease-out;
+  15%,
+  80% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
   }
-
-  .holo-card__inner {
-    position: relative;
-    overflow: hidden;
-    border-radius: inherit;
-    transform: rotateY(calc((var(--holo-x) - 0.5) * 24deg))
-      rotateX(calc((var(--holo-y) - 0.5) * -24deg))
-      scale(calc(1 + var(--holo-active) * 0.04));
-    box-shadow: 0 18px 40px -22px
-      rgb(0 0 0 / calc(0.3 + var(--holo-active) * 0.35));
-    will-change: transform;
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -8px) scale(1);
   }
+}
 
-  .holo-card__inner
-    > :is(
-      .holo-card__idle,
-      .holo-card__shine,
-      .holo-card__glare,
-      .holo-card__sparkle
-    ) {
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
+@keyframes lights-flicker {
+  0%,
+  100% {
+    opacity: 1;
   }
-
-  .holo-card__idle {
-    background: linear-gradient(
-      110deg,
-      transparent 38%,
-      rgb(255 255 255 / 0.5) 50%,
-      transparent 62%
-    );
-    background-size: 280% 100%;
-    mix-blend-mode: overlay;
-    opacity: calc(0.5 * (1 - var(--holo-active)));
-    animation: holo-sweep 7s ease-in-out infinite;
+  20%,
+  60% {
+    opacity: 0.35;
   }
-
-  .holo-card__shine {
-    background-image:
-      repeating-linear-gradient(
-        0deg,
-        rgb(255 119 115) 0%,
-        rgb(255 237 95) 8%,
-        rgb(168 255 95) 16%,
-        rgb(131 255 247) 24%,
-        rgb(120 148 255) 32%,
-        rgb(216 117 255) 40%,
-        rgb(255 119 115) 48%
-      ),
-      repeating-linear-gradient(
-        125deg,
-        #0e152e 0%,
-        hsl(180 10% 60%) 3.8%,
-        hsl(180 29% 66%) 4.5%,
-        hsl(180 10% 60%) 5.2%,
-        #0e152e 10%,
-        #0e152e 12%
-      ),
-      radial-gradient(
-        farthest-corner circle at var(--holo-mx) var(--holo-my),
-        rgb(0 0 0 / 0.1) 12%,
-        rgb(0 0 0 / 0.16) 20%,
-        rgb(0 0 0 / 0.3) 120%
-      );
-    background-blend-mode: hue, hard-light, normal;
-    background-size:
-      100% 300%,
-      200% 200%,
-      180% 180%;
-    background-position:
-      0% calc(50% + (var(--holo-y) - 0.5) * -180%),
-      calc(50% + (var(--holo-x) - 0.5) * -100%)
-        calc(50% + (var(--holo-y) - 0.5) * -100%),
-      center center;
-    mix-blend-mode: color-dodge;
-    filter: brightness(0.9) contrast(1.6) saturate(1.3);
-    opacity: calc(var(--holo-active) * 0.6);
-  }
-
-  .holo-card__glare {
-    background: radial-gradient(
-      farthest-corner circle at var(--holo-mx) var(--holo-my),
-      rgb(255 255 255 / 0.55) 8%,
-      rgb(255 255 255 / 0.2) 30%,
-      rgb(0 0 0 / 0.5) 95%
-    );
-    mix-blend-mode: overlay;
-    filter: brightness(0.95) contrast(1.15);
-    opacity: calc(var(--holo-active) * 0.7);
-  }
-
-  .holo-card__sparkle {
-    background-image:
-      radial-gradient(circle at 50% 50%, #fff 0.5px, transparent 1.2px),
-      radial-gradient(circle at 50% 50%, #fff 0.4px, transparent 1px);
-    background-size:
-      9px 9px,
-      14px 14px;
-    background-position:
-      calc((var(--holo-x) - 0.5) * -12px) calc((var(--holo-y) - 0.5) * -12px),
-      calc((var(--holo-x) - 0.5) * -20px) calc((var(--holo-y) - 0.5) * -20px);
-    mask-image: radial-gradient(
-      farthest-corner circle at var(--holo-mx) var(--holo-my),
-      black 0%,
-      transparent 40%
-    );
-    mix-blend-mode: color-dodge;
-    opacity: calc(var(--holo-active) * 0.55);
-  }
-
-  @keyframes holo-sweep {
-    0%,
-    100% {
-      background-position: 140% 0;
-    }
-    55%,
-    75% {
-      background-position: -40% 0;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .holo-card,
-    .holo-card__inner {
-      transition: none;
-    }
-    .holo-card__inner {
-      transform: none;
-    }
-    .holo-card__idle {
-      animation: none;
-      opacity: 0;
-    }
+  40%,
+  80% {
+    opacity: 0.85;
   }
 }
