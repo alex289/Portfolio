@@ -4,7 +4,7 @@ import { and, count, desc, eq, gte } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 import { headers } from 'next/headers';
 import { auth } from '@/lib/auth';
-import { db } from '@/lib/db';
+import { getDb } from '@/lib/db';
 import { guestbook } from '@/lib/db/schema';
 import { z } from 'zod';
 import { routing } from '@/i18n/routing';
@@ -14,7 +14,7 @@ export async function getMessages() {
     headers: await headers(),
   });
 
-  const entries = await db
+  const entries = await getDb()
     .select()
     .from(guestbook)
     .orderBy(desc(guestbook.created_at))
@@ -55,7 +55,7 @@ export async function createMessage(formData: FormData) {
   }
 
   const windowStart = new Date(Date.now() - RATE_LIMIT_WINDOW_MS);
-  const [{ value: recentCount }] = await db
+  const [{ value: recentCount }] = await getDb()
     .select({ value: count() })
     .from(guestbook)
     .where(
@@ -76,7 +76,7 @@ export async function createMessage(formData: FormData) {
     throw new Error(validationResult.error.message);
   }
 
-  await db.insert(guestbook).values({
+  await getDb().insert(guestbook).values({
     email: session.user.email,
     created_by: session.user.name,
     body: validationResult.data.trim(),
@@ -96,7 +96,7 @@ export async function deleteMessage(id: string) {
     throw new Error('Unauthorized');
   }
 
-  const entryResult = await db
+  const entryResult = await getDb()
     .select()
     .from(guestbook)
     .where(eq(guestbook.id, id))
@@ -115,7 +115,7 @@ export async function deleteMessage(id: string) {
     throw new Error('Unauthorized');
   }
 
-  await db.delete(guestbook).where(eq(guestbook.id, id));
+  await getDb().delete(guestbook).where(eq(guestbook.id, id));
 
   for (const lang of routing.locales) {
     revalidatePath(`/${lang}/guestbook`, 'page');
