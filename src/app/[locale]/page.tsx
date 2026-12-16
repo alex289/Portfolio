@@ -1,14 +1,13 @@
-import profilePic from '../../../public/static/images/konietzko_alexander.jpg';
-import { HoloCard } from '@/components/holo-card';
-import { ProjectCard } from '@/components/projects/project-card';
-import SocialIcons from '@/components/social-icons';
-import { Button } from '@/components/ui/button';
-import { Link } from '@/i18n/navigation';
-import { routing } from '@/i18n/routing';
-import { getProjects } from '@/lib/github';
 import { ArrowRight } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import Image from 'next/image';
+import profile from '../../../public/static/images/konietzko_alexander.jpg';
+import { Piano } from '@/components/piano';
+import { ProjectCard } from '@/components/projects/project-card';
+import SocialIcons from '@/components/social-icons';
+import { Link } from '@/i18n/navigation';
+import { routing } from '@/i18n/routing';
+import { getFeaturedProjects } from '@/lib/github';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -16,64 +15,73 @@ export function generateStaticParams() {
 
 export default async function Home() {
   const [projects, t] = await Promise.all([
-    getProjects(3),
+    getFeaturedProjects(),
     getTranslations('pages.home'),
   ]);
+
   return (
-    <section className="mx-auto max-w-4xl px-6 py-8">
-      <div className="flex flex-col-reverse items-center sm:flex-row sm:justify-between">
-        <div className="text-center sm:text-left">
-          <p className="text-muted-foreground">{t('greeting')}</p>
-          <h1 className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">
-            {t('name')}
-          </h1>
-          <p className="mt-1 text-xl text-muted-foreground sm:text-2xl">
-            {t('title')}
-          </p>
-
-          <p className="mt-2 mb-16 max-w-xl text-lg text-muted-foreground">
-            {t('tagline')}
-          </p>
-        </div>
-
-        <HoloCard className="mb-6 w-32 shrink-0 rounded-full sm:mb-0 sm:w-44">
+    <div className="site-width">
+      <section>
+        <Piano />
+        <div className="flex items-end justify-between pb-5">
           <Image
             alt="Alexander Konietzko"
-            height={500}
-            width={500}
-            src={profilePic}
-            placeholder="blur"
-            sizes="176px"
+            src={profile}
             preload
-            className="block h-auto w-full"
+            placeholder="blur"
+            sizes="112px"
+            className="relative -mt-10 size-22 rounded-full bg-background ring-5 ring-background sm:-mt-14 sm:size-28"
           />
-        </HoloCard>
-      </div>
-
-      <SocialIcons size="size-12" />
-
-      <h1 className="mt-8 text-3xl font-bold tracking-tight">
-        {t('projects')}
-      </h1>
-
-      {projects.length > 0 ? (
-        projects.map((project) => (
-          <div key={project.name} className="mt-8">
-            <ProjectCard project={project} />
-          </div>
-        ))
-      ) : (
-        <p className="mt-12 text-center text-muted-foreground">
-          {t('no-projects')}
+          <SocialIcons labels />
+        </div>
+        <h1 className="page-title">Alexander Konietzko</h1>
+        <p className="mt-4 max-w-[42rem] text-[16px] leading-relaxed tracking-[-0.01em] text-muted-foreground sm:text-lg">
+          {t.rich('intro', {
+            netgo: (chunks) => (
+              <a
+                className="font-medium text-foreground hover:text-primary"
+                href="https://netgo.de"
+                target="_blank"
+                rel="noopener noreferrer">
+                {chunks}
+              </a>
+            ),
+          })}
         </p>
-      )}
-
-      <Link href="/projects">
-        <Button variant="ghost" className="mt-6">
-          {t('more-projects')}
-          <ArrowRight strokeWidth={1.5} className="ml-1" />
-        </Button>
-      </Link>
-    </section>
+        <Link href="/about" className="text-link mt-4">
+          {t('about')}
+          <ArrowRight className="size-4" />
+        </Link>
+      </section>
+      <section className="mt-12 sm:mt-14" aria-labelledby="selected">
+        <div className="mb-5 flex items-center justify-between gap-3">
+          <h2 className="section-title" id="selected">
+            {t('projects')}
+          </h2>
+          <Link href="/projects" className="text-link">
+            {t('more-projects')}
+            <ArrowRight className="size-4" />
+          </Link>
+        </div>
+        <div className="divide-y border-y">
+          {projects.map((project) => (
+            <ProjectCard key={project.name} project={project} featured />
+          ))}
+        </div>
+        {!projects.length && (
+          <p className="py-5 text-muted-foreground">{t('no-projects')}</p>
+        )}
+      </section>
+      <section className="my-12 flex flex-wrap items-center justify-between gap-4 sm:my-14">
+        <div>
+          <h2 className="section-title">{t('guestbook')}</h2>
+          <p className="mt-2 text-muted-foreground">{t('invitation')}</p>
+        </div>
+        <Link href="/guestbook" className="text-link">
+          {t('sign')}
+          <ArrowRight className="size-4" />
+        </Link>
+      </section>
+    </div>
   );
 }

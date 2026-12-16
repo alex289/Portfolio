@@ -5,7 +5,8 @@ import { getTranslations } from 'next-intl/server';
 import { headers } from 'next/headers';
 import { SignInButtons, UserInfo } from '@/components/guestbook/guestbook-auth';
 import { GuestbookForm } from '@/components/guestbook/guestbook-form';
-import { Separator } from '@/components/ui/separator';
+import { PageTitle } from '@/components/marks';
+import { Mail, NotebookPen } from 'lucide-react';
 import {
   GuestbookMessagesFeed,
   GuestbookMessagesSkeleton,
@@ -39,21 +40,33 @@ export default async function Guestbook() {
   const t = await getTranslations('pages.guestbook');
 
   return (
-    <section className="mx-auto max-w-4xl px-6 py-8">
-      <h1 className="text-3xl font-bold tracking-tight">{t('title')}</h1>
-      <p className="mt-2 text-muted-foreground">{t('description')}</p>
-
-      <div className="mt-8 space-y-6">
-        <Suspense>
-          <GuestbookAuthSection />
-        </Suspense>
+    <section className="page-content site-width">
+      <PageTitle>{t('title')}</PageTitle>
+      <p className="mt-3 text-base text-muted-foreground">{t('description')}</p>
+      <div className="mt-8 space-y-6 rounded-xl border border-primary/15 bg-secondary/60 p-5 sm:p-8">
+        {process.env.POSTGRES_URL ? (
+          <Suspense>
+            <GuestbookAuthSection />
+          </Suspense>
+        ) : (
+          <div className="flex flex-col items-center gap-4 text-center">
+            <NotebookPen className="size-9 text-primary" />
+            <p>{t('offline')}</p>
+            <a className="text-link" href="mailto:me@alexanderkonietzko.com">
+              <Mail className="size-4" />
+              me@alexanderkonietzko.com
+            </a>
+          </div>
+        )}
       </div>
-
-      <Separator className="my-8" />
-
-      <Suspense fallback={<GuestbookMessagesSkeleton />}>
-        <GuestbookMessagesFeed />
-      </Suspense>
+      {process.env.POSTGRES_URL && (
+        <>
+          <h2 className="section-title mt-12 mb-7">{t('messages')}</h2>
+          <Suspense fallback={<GuestbookMessagesSkeleton />}>
+            <GuestbookMessagesFeed />
+          </Suspense>
+        </>
+      )}
     </section>
   );
 }

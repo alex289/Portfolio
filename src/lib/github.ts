@@ -1,3 +1,5 @@
+import { featured } from './featured';
+
 export type Stats = {
   stars: number;
   totalCommits: number;
@@ -18,7 +20,7 @@ export type Project = {
   url: string;
   homepage: string;
   description: string;
-  stargazerCount: number;
+  stargazerCount: number | null;
   language: {
     name: string;
     color: string;
@@ -102,6 +104,7 @@ type RepoResponse = {
 };
 
 export const getStats = async () => {
+  if (!process.env.GITHUB_TOKEN || !process.env.GITHUB_USERNAME) return null;
   const statsResponse = await fetch('https://api.github.com/graphql', {
     next: { revalidate: 3600 }, // 1 hour
     method: 'POST',
@@ -154,14 +157,15 @@ export const getStats = async () => {
         login: process.env.GITHUB_USERNAME,
       },
     }),
-  });
+  }).catch(() => null);
 
-  if (!statsResponse.ok) {
+  if (!statsResponse?.ok) {
     return null;
   }
 
   const data = (await statsResponse.json()) as StatsResponse;
-  const user = data.data.user;
+  const user = data.data?.user;
+  if (!user) return null;
 
   let count = 0;
   user.repositories.nodes.forEach(
@@ -214,7 +218,10 @@ const FRESHNESS_HALF_LIFE_MONTHS = 18;
 const logScore = (value: number, reference: number) =>
   Math.min(1, Math.log10(1 + value) / Math.log10(1 + reference));
 
-const isShowcaseWorthy = (repo: RepoNode, login: string) =>
+const isShowcaseWorthy = (
+  repo: Pick<RepoNode, 'isArchived' | 'description' | 'name'>,
+  login: string,
+) =>
   !repo.isArchived &&
   !!repo.description?.trim() &&
   repo.name.toLowerCase() !== login.toLowerCase() &&
@@ -238,9 +245,81 @@ const scoreRepo = (repo: RepoNode, newestPush: number) => {
   );
 };
 
-export const getProjects = async (limit = 6) => {
-  const login = process.env.GITHUB_USERNAME;
+type PublicRepo = {
+  name: string;
+  html_url: string;
+  description: string | null;
+  homepage: string | null;
+  fork: boolean;
+  archived: boolean;
+  stargazers_count: number;
+  language: string | null;
+  topics: string[];
+};
 
+const languageColors: Record<string, string> = {
+  TypeScript: '#3178c6',
+  C: '#555555',
+  'C#': '#178600',
+  Go: '#00add8',
+  Typst: '#239dad',
+  Shell: '#89b439',
+  Lua: '#4255bd',
+};
+
+// The public endpoint keeps the project gallery live without a personal token.
+async function getPublicProjects(login: string): Promise<Project[] | null> {
+  const response = await fetch(
+    `https://api.github.com/users/${encodeURIComponent(login)}/repos?sort=pushed&per_page=100`,
+    { next: { revalidate: 3600 } },
+  ).catch(() => null);
+  if (!response?.ok) return null;
+  const repos: PublicRepo[] = await response.json();
+  return repos
+    .filter(
+      (repo) =>
+        !repo.fork &&
+        isShowcaseWorthy({ ...repo, isArchived: repo.archived }, login),
+    )
+    .sort((a, b) => b.stargazers_count - a.stargazers_count)
+    .map((repo) => ({
+      name: repo.name,
+      url: repo.html_url,
+      homepage: repo.homepage ?? '',
+      description: repo.description ?? '',
+      stargazerCount: repo.stargazers_count,
+      language: {
+        name: repo.language ?? '',
+        color: languageColors[repo.language ?? ''] ?? '',
+      },
+      topics: repo.topics,
+    }));
+}
+
+export async function getProjects() {
+  const login = process.env.GITHUB_USERNAME || 'alex289';
+  const ranked = process.env.GITHUB_TOKEN
+    ? await getRankedProjects(login)
+    : null;
+  return (
+    ranked ??
+    (await getPublicProjects(login)) ??
+    (login === 'alex289' ? featured : [])
+  );
+}
+
+export async function getFeaturedProjects() {
+  const projects = await getProjects();
+  const selected = featured.flatMap(({ name }) =>
+    projects.filter((repo) => repo.name === name),
+  );
+  return [
+    ...selected,
+    ...projects.filter((repo) => !selected.includes(repo)),
+  ].slice(0, 3);
+}
+
+async function getRankedProjects(login: string) {
   const reposResponse = await fetch('https://api.github.com/graphql', {
     next: { revalidate: 3600 }, // 1 hour
     method: 'POST',
@@ -297,16 +376,17 @@ export const getProjects = async (limit = 6) => {
         login: login,
       },
     }),
-  });
+  }).catch(() => null);
 
-  if (!reposResponse.ok) {
-    return [];
+  if (!reposResponse?.ok) {
+    return null;
   }
 
   const data = (await reposResponse.json()) as RepoResponse;
 
+  if (!data.data?.user) return null;
   const candidates = data.data.user.repositories.nodes.filter((repo) =>
-    isShowcaseWorthy(repo, login ?? ''),
+    isShowcaseWorthy(repo, login),
   );
 
   if (candidates.length === 0) {
@@ -320,7 +400,6 @@ export const getProjects = async (limit = 6) => {
   return candidates
     .map((repo) => ({ repo, score: scoreRepo(repo, newestPush) }))
     .sort((a, b) => b.score - a.score)
-    .slice(0, limit)
     .map(
       ({ repo }) =>
         ({
@@ -336,4 +415,4 @@ export const getProjects = async (limit = 6) => {
           topics: repo.repositoryTopics.nodes.map((node) => node.topic.name),
         }) as Project,
     );
-};
+}

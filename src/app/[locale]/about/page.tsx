@@ -1,7 +1,11 @@
 import NetgoIcon from '@/components/icons/netgo';
 import WestfaelischeHochschuleIcon from '@/components/icons/westfaelische-hochschule';
 import { skills } from '@/components/skills';
-import { Button } from '@/components/ui/button';
+import { PageTitle } from '@/components/marks';
+import Image from 'next/image';
+import profile from '../../../../public/static/images/konietzko_alexander.png';
+import { HoloCard } from '@/components/holo-card';
+import SocialIcons from '@/components/social-icons';
 import {
   HoverCard,
   HoverCardContent,
@@ -27,154 +31,132 @@ export default async function About() {
   'use cache';
   const t = await getTranslations('pages.about');
 
-  const birthDate = new Date(2002, 1, 1);
   const today = new Date();
-  const age = today.getFullYear() - birthDate.getFullYear();
+  const age = today.getFullYear() - 2002 - (today.getMonth() === 0 ? 1 : 0);
 
   return (
-    <section className="mx-auto max-w-4xl px-6 py-8">
-      <h1 className="text-4xl font-bold">{t('title')}</h1>
-
-      <p className="mt-6 leading-relaxed text-muted-foreground">
-        {t.rich('bio', {
-          age,
-          br: () => <br />,
-          netgo: (chunks) => (
-            <HoverCard>
-              <HoverCardTrigger
-                delay={100}
-                closeDelay={100}
-                render={
-                  <a
-                    href="https://netgo.de"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cursor-pointer text-foreground underline decoration-dotted underline-offset-4"
-                  />
-                }>
-                {chunks}
-              </HoverCardTrigger>
-              <HoverCardContent className="w-72">
-                <div className="space-y-2">
-                  <NetgoIcon className="h-5 w-auto text-foreground" />
-                  <span className="sr-only">netgo</span>
-                  <p className="text-sm text-muted-foreground">
-                    {t('netgo-description')}
-                  </p>
-                  <a
-                    href="https://netgo.de"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-primary hover:underline">
-                    {t('netgo-link')} →
-                  </a>
-                </div>
-              </HoverCardContent>
-            </HoverCard>
-          ),
-          wh: (chunks) => (
-            <HoverCard>
-              <HoverCardTrigger
-                delay={100}
-                closeDelay={100}
-                render={
-                  <a
-                    href="https://w-hs.de"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cursor-pointer text-foreground underline decoration-dotted underline-offset-4"
-                  />
-                }>
-                {chunks}
-              </HoverCardTrigger>
-              <HoverCardContent className="w-72">
-                <div className="space-y-2">
-                  <WestfaelischeHochschuleIcon className="h-10 w-auto text-foreground" />
-                  <span className="sr-only">Westfälische Hochschule</span>
-                  <p className="text-sm text-muted-foreground">
-                    {t('wh-description')}
-                  </p>
-                  <a
-                    href="https://w-hs.de"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-primary hover:underline">
-                    {t('wh-link')} →
-                  </a>
-                </div>
-              </HoverCardContent>
-            </HoverCard>
-          ),
-        })}
-      </p>
-
-      <Link href="/projects">
-        <Button variant="ghost" className="mt-6">
-          {t('my-projects')}
-          <ArrowRight strokeWidth={1.5} className="ml-1" />
-        </Button>
-      </Link>
-
-      <Separator className="my-10" />
-
-      <h2 className="text-2xl font-semibold tracking-tight">
-        {t('skillsTitle')}
-      </h2>
-
-      <div className="mt-6 space-y-6">
+    <section className="site-width page-content">
+      <div className="grid items-start gap-9 md:grid-cols-[1fr_12rem] md:gap-12">
         <div>
-          <h3 className="mb-3 text-sm font-medium text-muted-foreground">
-            {t('languages')}
-          </h3>
-          <div className="flex flex-wrap gap-2">
-            {skills.languages.map((skill) => (
-              <HoverCard key={skill.key}>
-                <HoverCardTrigger delay={10} closeDelay={100}>
-                  {skill}
-                </HoverCardTrigger>
-                <HoverCardContent className="w-auto px-3 py-1.5 text-center">
-                  {skill.key}
-                </HoverCardContent>
-              </HoverCard>
-            ))}
-          </div>
-        </div>
+          <PageTitle>{t('title')}</PageTitle>
+          <p className="mt-7 max-w-[62ch] text-[17px] leading-relaxed text-muted-foreground">
+            {t.rich('bio', {
+              age,
+              br: () => <br />,
+              netgo: (chunks) => (
+                <HoverCard>
+                  <HoverCardTrigger
+                    delay={100}
+                    closeDelay={100}
+                    render={
+                      <a
+                        href="https://netgo.de"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="cursor-pointer text-foreground underline decoration-dotted underline-offset-4"
+                      />
+                    }>
+                    {chunks}
+                  </HoverCardTrigger>
+                  <HoverCardContent className="w-72">
+                    <div className="space-y-2">
+                      <NetgoIcon className="h-5 w-auto text-foreground" />
+                      <span className="sr-only">netgo</span>
+                      <p className="text-sm text-muted-foreground">
+                        {t('netgo-description')}
+                      </p>
+                      <a
+                        href="https://netgo.de"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm text-primary hover:underline">
+                        {t('netgo-link')} →
+                      </a>
+                    </div>
+                  </HoverCardContent>
+                </HoverCard>
+              ),
+              wh: (chunks) => (
+                <HoverCard>
+                  <HoverCardTrigger
+                    delay={100}
+                    closeDelay={100}
+                    render={
+                      <a
+                        href="https://w-hs.de"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="cursor-pointer text-foreground underline decoration-dotted underline-offset-4"
+                      />
+                    }>
+                    {chunks}
+                  </HoverCardTrigger>
+                  <HoverCardContent className="w-72">
+                    <div className="space-y-2">
+                      <WestfaelischeHochschuleIcon className="h-10 w-auto text-foreground" />
+                      <span className="sr-only">Westfälische Hochschule</span>
+                      <p className="text-sm text-muted-foreground">
+                        {t('wh-description')}
+                      </p>
+                      <a
+                        href="https://w-hs.de"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm text-primary hover:underline">
+                        {t('wh-link')} →
+                      </a>
+                    </div>
+                  </HoverCardContent>
+                </HoverCard>
+              ),
+            })}
+          </p>
 
-        <div>
-          <h3 className="mb-3 text-sm font-medium text-muted-foreground">
-            {t('frameworks')}
-          </h3>
-          <div className="flex flex-wrap gap-2">
-            {skills.frameworks.map((skill) => (
-              <HoverCard key={skill.key}>
-                <HoverCardTrigger delay={10} closeDelay={100}>
-                  {skill}
-                </HoverCardTrigger>
-                <HoverCardContent className="w-auto px-3 py-1.5 text-center">
-                  {skill.key}
-                </HoverCardContent>
-              </HoverCard>
-            ))}
-          </div>
+          <Link href="/projects" className="text-link mt-7">
+            {t('my-projects')} <ArrowRight className="size-4" />
+          </Link>
         </div>
-
-        <div>
-          <h3 className="mb-3 text-sm font-medium text-muted-foreground">
-            {t('tools')}
-          </h3>
-          <div className="flex flex-wrap gap-2">
-            {skills.tools.map((skill) => (
-              <HoverCard key={skill.key}>
-                <HoverCardTrigger delay={10} closeDelay={100}>
-                  {skill}
-                </HoverCardTrigger>
-                <HoverCardContent className="w-auto px-3 py-1.5 text-center">
-                  {skill.key}
-                </HoverCardContent>
-              </HoverCard>
-            ))}
-          </div>
+        <div className="mx-auto flex w-44 flex-col items-center gap-5 md:w-full">
+          <HoloCard className="w-full rounded-full">
+            <Image
+              alt="Alexander Konietzko"
+              src={profile}
+              placeholder="blur"
+              sizes="192px"
+              className="h-auto w-full"
+            />
+          </HoloCard>
+          <SocialIcons />
         </div>
+      </div>
+      <Separator className="my-12" />
+      <h2 className="section-title">{t('skillsTitle')}</h2>
+      <div className="mt-8 grid gap-8 md:grid-cols-3">
+        {(['languages', 'frameworks', 'tools'] as const).map((group) => (
+          <div key={group}>
+            <h3 className="mb-4 font-medium">{t(group)}</h3>
+            <div className="flex flex-wrap gap-2">
+              {skills[group].map((skill) => (
+                <HoverCard key={skill.key}>
+                  <HoverCardTrigger
+                    delay={20}
+                    closeDelay={100}
+                    render={
+                      <button
+                        aria-label={String(skill.key)}
+                        className="grid size-11 place-items-center rounded-lg border bg-card transition-colors hover:border-primary [&>svg]:size-7"
+                      />
+                    }>
+                    {skill}
+                  </HoverCardTrigger>
+                  <HoverCardContent className="w-auto px-3 py-1.5">
+                    {skill.key}
+                  </HoverCardContent>
+                </HoverCard>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

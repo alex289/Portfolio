@@ -1,76 +1,47 @@
-import { AlertCircle, Book, GitPullRequest, History, Star } from 'lucide-react';
+import { CircleDot, Book, GitPullRequest, History, Star } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { type Stats } from '@/lib/github';
-import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 
 export default async function Stats({ stats }: { stats: Stats }) {
   const t = await getTranslations('pages.projects.stats');
+  const metrics = [
+    ['stars', stats.stars, Star],
+    ['commits', stats.totalCommits, History],
+    ['prs', stats.prs, GitPullRequest],
+    ['issues', stats.issues, CircleDot],
+    ['contributed', stats.contributions, Book],
+  ] as const;
   return (
-    <div className="flex w-full flex-col gap-4 sm:flex-row">
-      <Card className="w-full">
-        <CardHeader>
-          <CardTitle>{t('title')}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <ul className="flex flex-col">
-            <li className="mb-2 flex justify-between">
-              <span className="flex items-center">
-                <Star className="mr-2 h-5 w-5 text-primary" />
-                {t('stars')}:
-              </span>
-              <span>{stats?.stars ?? '-'}</span>
-            </li>
-            <li className="mb-2 flex justify-between">
-              <span className="flex items-center">
-                <History className="mr-2 h-5 w-5 text-primary" /> {t('commits')}
-                :
-              </span>
-              <span>{stats?.totalCommits ?? '-'}</span>
-            </li>
-            <li className="mb-2 flex justify-between">
-              <span className="flex items-center">
-                <GitPullRequest className="mr-2 h-5 w-5 text-primary" />{' '}
-                {t('prs')}:
-              </span>
-              <span>{stats?.prs ?? '-'}</span>
-            </li>
-            <li className="mb-2 flex justify-between">
-              <span className="flex items-center">
-                <AlertCircle className="mr-2 h-5 w-5 text-primary" />{' '}
-                {t('issues')}:
-              </span>
-              <span>{stats?.issues ?? '-'}</span>
-            </li>
-            <li className="flex justify-between">
-              <span className="flex items-center">
-                <Book className="mr-2 h-5 w-5 text-primary" />{' '}
-                {t('contributed')}:
-              </span>
-              <span>{stats?.contributions ?? '-'}</span>
-            </li>
-          </ul>
-        </CardContent>
-      </Card>
-      <Card className="w-full">
-        <CardHeader>
-          <CardTitle>{t('top-languages')}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <ul className="flex flex-col">
-            {stats?.topLanguages.map((lang) => (
-              <li className="mb-2 flex justify-between" key={lang.name}>
-                <div className="flex items-center">
-                  <div
-                    className="mr-2 inline-block h-3 w-3 rounded-full"
-                    style={{ backgroundColor: lang.color }}></div>
-                  {lang.name}:
-                </div>
-                <span>{lang.count}</span>
-              </li>
-            ))}
-          </ul>
-        </CardContent>
-      </Card>
-    </div>
+    <section
+      className="mb-12 rounded-2xl border bg-card px-6 py-7"
+      aria-label={t('title')}>
+      <dl className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
+        {metrics.map(([key, value, Icon]) => (
+          <div key={key}>
+            <dt className="flex items-center gap-2 text-sm text-muted-foreground">
+              <Icon className="size-4 shrink-0 text-primary" /> {t(key)}
+            </dt>
+            <dd className="mt-1 text-3xl font-semibold tracking-tight">
+              {value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {stats.topLanguages.length > 0 && (
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t pt-5 text-sm">
+          <h2 className="font-semibold">{t('top-languages')}</h2>
+          {stats.topLanguages.map((lang) => (
+            <span key={lang.name} className="flex items-center gap-2">
+              <span
+                className="size-2.5 rounded-full"
+                style={{ backgroundColor: lang.color }}
+              />
+              {lang.name}
+              <span className="text-muted-foreground">{lang.count}</span>
+            </span>
+          ))}
+        </div>
+      )}
+    </section>
   );
 }

@@ -1,5 +1,4 @@
-'use client';
-
-export function CurrentYear() {
-  return <>{new Date().getFullYear()}</>;
+export async function CurrentYear() {
+  'use cache';
+  return new Date().getFullYear();
 }

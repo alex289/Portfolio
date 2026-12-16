@@ -7,7 +7,13 @@
       "home": "Home",
       "about": "About",
       "projects": "Projects",
-      "guestbook": "Guestbook"
+      "guestbook": "Guestbook",
+      "menu": "Navigation",
+      "language": "Change language",
+      "theme": "Change theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
     },
     "footer": {
       "rights": "All rights reserved.",
@@ -18,7 +24,7 @@
   "pages": {
     "about": {
       "title": "About me",
-      "bio": "Hi, I'm Alex. I'm {age} years old and come from North Rhine-Westphalia, Germany.<br></br><br></br> I work as a working student software developer at <netgo>netgo</netgo>. Alongside that, I'm pursuing my Master's degree in Computer Science – Intelligent Systems at <wh>Westfälische Hochschule</wh>.<br></br><br></br> In my free time, I play piano and train Jiu Jitsu, where I hold a 1st Dan and also coach youth.<br></br><br></br>I also work on my own smart home with Home Assistant. My dream is to turn it into an autonomous, intelligent system that regulates itself through AI",
+      "bio": "Hi, I’m Alex. I’m {age} years old and live in North Rhine-Westphalia, Germany.<br></br><br></br>I work part-time as a software developer at <netgo>netgo</netgo> while pursuing a master’s in Computer Science – Intelligent Systems at <wh>Westfälische Hochschule</wh>.<br></br><br></br>Away from my desk, I play piano and practice Jiu Jitsu. I hold a first-degree black belt and coach the youth team.<br></br><br></br>At home, I’m building a smart home with Home Assistant. My goal is to use AI to let the house run itself.",
       "netgo-description": "IT service company and managed service provider from Germany.",
       "netgo-link": "Visit netgo.de",
       "wh-description": "University of Applied Sciences in North Rhine-Westphalia offering various Bachelor's and Master's programs.",
@@ -32,9 +38,9 @@
     },
     "projects": {
       "title": "Projects",
-      "description": "Overview of my GitHub projects and statistics.",
+      "description": "Open-source projects, experiments and tools I use myself.",
       "no-projects": "No projects found.",
-      "all-repos": "All Repositories",
+      "all-repos": "All repositories",
       "stats": {
         "title": "My GitHub Stats",
         "stars": "Total Stars Earned",
@@ -43,36 +49,64 @@
         "issues": "Total Issues",
         "contributed": "Contributed to",
         "top-languages": "Top Languages"
-      }
+      },
+      "website": "Visit {project} website",
+      "repos": "Repositories",
+      "search": "Search projects",
+      "marp": "Write Markdown slides together, preview edits live and sync the deck with Git.",
+      "piano": "An ESP32 reads chords from my Yamaha P-115 and switches the lights via Home Assistant.",
+      "names": {
+        "piano": "Piano light switch",
+        "marp": "MarpCollab",
+        "typst": "WHS Typst templates"
+      },
+      "typst": "Unofficial thesis and assignment templates for my university, Westfälische Hochschule.",
+      "clear": "Clear search"
     },
     "guestbook": {
       "title": "Guestbook",
-      "description": "Leave a message or feedback about my portfolio or projects.",
+      "description": "Say hello, share a project, or leave a note about your visit.",
       "no-messages": "No messages yet.",
       "form": {
         "placeholder": "Write your message here...",
         "submit": "Submit",
         "error": {
           "title": "Could not submit message",
-          "rate-limit": "You can only post 3 messages every 10 minutes."
-        }
+          "rate-limit": "You can only post 3 messages every 10 minutes.",
+          "failed": "Your draft is still here. Please try again.",
+          "invalid": "Write a message of up to 500 characters."
+        },
+        "pending": "Posting…",
+        "success": "Your message is in the guestbook."
       },
       "auth": {
         "sign-in-prompt": "Please sign in to leave a message.",
         "sign-in-github": "Sign in with GitHub",
         "sign-in-google": "Sign in with Google",
         "signed-in-as": "Signed in as",
-        "sign-out": "Sign Out"
-      }
+        "sign-out": "Sign Out",
+        "last": "Last used"
+      },
+      "offline": "The guestbook is offline right now. You can still reach me by email.",
+      "messages": "Messages",
+      "delete": "Delete message"
     },
     "home": {
+      "intro": "I’m a software engineer at <netgo>netgo</netgo> and a computer science master’s student in Germany. I mostly write TypeScript and C#, with a bit of Go and Rust.",
+      "about": "More about me",
+      "projects": "Selected projects",
+      "more-projects": "All projects",
       "no-projects": "No projects found.",
-      "more-projects": "More Projects",
-      "greeting": "Hi, I'm",
-      "name": "Alexander Konietzko",
-      "title": "Software Engineer and Computer Science Student",
-      "tagline": "Mostly TypeScript and C#, sometimes Go or Rust but preferably things I use myself every day.",
-      "projects": "Projects"
+      "guestbook": "Guestbook",
+      "invitation": "Tell me what you’re building or just say hello.",
+      "sign": "Sign guestbook",
+      "play-piano": "Play piano",
+      "close-piano": "Close piano",
+      "no-audio": "Audio is unavailable.",
+      "light-on": "Turn the light on",
+      "light-off": "Turn the light off",
+      "c-major": "C major",
+      "f-minor": "F minor"
     },
     "privacy": {
       "title": "Privacy Policy",

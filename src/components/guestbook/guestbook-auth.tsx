@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Blobatar } from '@blobatar/react';
 import GitHubIcon from '../icons/github';
 import GoogleIcon from '../icons/google';
-import { LogOut } from 'lucide-react';
+import { NotebookPen, LogOut } from 'lucide-react';
 import { useRouter } from '@/i18n/navigation';
 import { Badge } from '../ui/badge';
 import { useEffect, useState } from 'react';
@@ -23,11 +23,12 @@ export function SignInButtons() {
   }, []);
 
   return (
-    <div className="flex flex-col items-center gap-4 rounded-lg border border-border p-8">
+    <div className="flex flex-col items-center gap-5 text-center">
+      <NotebookPen className="size-9 text-primary" />
       <p className="text-muted-foreground">{t('sign-in-prompt')}</p>
-      <div className="flex flex-col gap-3 md:flex-row">
+      <div className="flex w-full flex-wrap justify-center gap-3">
         <Button
-          className="md:flex-1"
+          className="h-auto min-h-11 flex-wrap rounded-lg px-5 py-2"
           variant={lastMethod === 'github' ? 'default' : 'outline'}
           onClick={async () =>
             await authClient.signIn.social({
@@ -39,12 +40,12 @@ export function SignInButtons() {
           {t('sign-in-github')}
           {lastMethod === 'github' && (
             <Badge className="ml-2" variant="secondary">
-              Last used
+              {t('last')}
             </Badge>
           )}
         </Button>
         <Button
-          className="md:flex-1"
+          className="h-auto min-h-11 flex-wrap rounded-lg px-5 py-2"
           variant={lastMethod === 'google' ? 'default' : 'outline'}
           onClick={async () =>
             await authClient.signIn.social({
@@ -56,7 +57,7 @@ export function SignInButtons() {
           {t('sign-in-google')}
           {lastMethod === 'google' && (
             <Badge className="ml-2" variant="secondary">
-              Last used
+              {t('last')}
             </Badge>
           )}
         </Button>
@@ -74,7 +75,7 @@ export function UserInfo({ user }: { user: User }) {
     router.refresh();
   }
   return (
-    <div className="flex items-center justify-between">
+    <div className="flex flex-wrap items-center justify-between gap-2 wrap-anywhere">
       <div className="flex items-center gap-2 text-sm text-muted-foreground">
         <Blobatar
           name={user.name}
