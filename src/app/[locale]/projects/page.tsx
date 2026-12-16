@@ -1,9 +1,8 @@
-import { ProjectCard } from '@/components/projects/project-card';
-import Stats from '@/components/projects/stats';
-import { Button } from '@/components/ui/button';
+import { PageHeader } from '@/components/page-header';
+import { ProjectGrid } from '@/components/projects/project-grid';
+import { StatsStrip } from '@/components/projects/stats-strip';
 import { routing } from '@/i18n/routing';
 import { getProjects, getStats } from '@/lib/github';
-import { ArrowRight } from 'lucide-react';
 import { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
@@ -19,38 +18,27 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Projects() {
   const [stats, projects, t] = await Promise.all([
     getStats(),
-    getProjects(),
+    getProjects(12),
     getTranslations('pages.projects'),
   ]);
 
   return (
-    <section className="mx-auto max-w-4xl px-6 py-8">
-      <h1 className="text-3xl font-bold tracking-tight">{t('title')}</h1>
-      <p className="mt-2 mb-4 text-muted-foreground">{t('description')}</p>
+    <div className="mx-auto max-w-5xl px-6 md:px-8">
+      <PageHeader eyebrow="~/projects" title={t('title')}>
+        {t('description')}
+      </PageHeader>
 
-      {stats ? <Stats stats={stats} /> : null}
+      {stats ? <StatsStrip stats={stats} /> : null}
 
-      {projects.length > 0 ? (
-        projects.map((project) => (
-          <div key={project.name} className="mt-8">
-            <ProjectCard project={project} />
-          </div>
-        ))
-      ) : (
-        <p className="mt-12 text-center text-muted-foreground">
-          {t('no-projects')}
-        </p>
-      )}
+      <ProjectGrid projects={projects} />
 
       <a
         href="https://github.com/alex289?tab=repositories"
         target="_blank"
-        rel="noreferrer noopener">
-        <Button variant="ghost" className="mt-6">
-          {t('all-repos')}
-          <ArrowRight strokeWidth={1.5} className="ml-1" />
-        </Button>
+        rel="noreferrer noopener"
+        className="mt-8 inline-flex text-[15px] text-primary hover:underline">
+        {t('all-repos')} →
       </a>
-    </section>
+    </div>
   );
 }

@@ -7,42 +7,60 @@
       "home": "Home",
       "about": "About",
       "projects": "Projects",
-      "guestbook": "Guestbook"
+      "guestbook": "Guestbook",
+      "palette": "Open command palette",
+      "language": "Switch to German",
+      "menu": "Open menu"
     },
     "footer": {
       "rights": "All rights reserved.",
       "privacy": "Privacy",
-      "imprint": "Imprint"
+      "imprint": "Imprint",
+      "piano": "Tiny piano",
+      "secrets": "secrets {found}/{total}"
     }
   },
   "pages": {
     "about": {
       "title": "About me",
-      "bio": "Hi, I'm Alex. I'm {age} years old and come from North Rhine-Westphalia, Germany.<br></br><br></br> I work as a working student software developer at <netgo>netgo</netgo>. Alongside that, I'm pursuing my Master's degree in Computer Science – Intelligent Systems at <wh>Westfälische Hochschule</wh>.<br></br><br></br> In my free time, I play piano and train Jiu Jitsu, where I hold a 1st Dan and also coach youth.<br></br><br></br>I also work on my own smart home with Home Assistant. My dream is to turn it into an autonomous, intelligent system that regulates itself through AI",
-      "netgo-description": "IT service company and managed service provider from Germany.",
-      "netgo-link": "Visit netgo.de",
-      "wh-description": "University of Applied Sciences in North Rhine-Westphalia offering various Bachelor's and Master's programs.",
-      "wh-link": "Visit w-hs.de",
+      "bio-1": "Hi, I'm Alex. I'm <counter>{age} years old</counter> and come from North Rhine-Westphalia, Germany.",
+      "bio-2": "I work as a working student software developer at <netgo>netgo</netgo>. Alongside that, I'm doing my Master's in Computer Science – Intelligent Systems at <wh>Westfälische Hochschule</wh>.",
+      "bio-3": "In my free time I play piano and train Jiu Jitsu, where I hold a 1st Dan and coach youth. I also work on my own smart home with Home Assistant. The dream: an autonomous system that regulates itself through AI.",
+      "age-seconds": "≈ {seconds} seconds, and counting",
+      "experienceTitle": "Experience",
+      "netgo-role": "Working student, software development",
+      "netgo-org": "netgo — IT service company and managed service provider",
+      "wh-role": "M.Sc. Computer Science – Intelligent Systems",
+      "wh-org": "Westfälische Hochschule",
       "skillsTitle": "Skills",
       "languages": "Languages",
       "frameworks": "Frameworks & Libraries",
       "tools": "Tools & Platforms",
-      "experienceTitle": "Experience",
-      "my-projects": "My Projects"
+      "offTitle": "Off the keyboard",
+      "piano": "Piano",
+      "piano-text": "Practising with a self-built MIDI trainer.",
+      "jiujitsu": "Jiu Jitsu",
+      "jiujitsu-text": "1st Dan, and I coach the youth group.",
+      "smarthome": "Smart Home",
+      "smarthome-text": "Home Assistant, slowly becoming autonomous.",
+      "my-projects": "See what I've built"
     },
     "projects": {
       "title": "Projects",
-      "description": "Overview of my GitHub projects and statistics.",
+      "description": "Things I built, mostly because I needed them. Pulled live from GitHub.",
       "no-projects": "No projects found.",
-      "all-repos": "All Repositories",
+      "no-match": "No projects match your filter.",
+      "all-repos": "All repositories on GitHub",
+      "filter": "Filter by language",
+      "all": "All",
+      "search": "Search projects",
+      "website": "Website",
       "stats": {
-        "title": "My GitHub Stats",
-        "stars": "Total Stars Earned",
-        "commits": "Total Commits",
-        "prs": "Total PRs",
-        "issues": "Total Issues",
+        "stars": "Stars earned",
+        "commits": "Commits",
+        "prs": "Pull requests",
         "contributed": "Contributed to",
-        "top-languages": "Top Languages"
+        "top-languages": "Top languages"
       }
     },
     "guestbook": {
@@ -51,11 +69,13 @@
       "no-messages": "No messages yet.",
       "form": {
         "placeholder": "Write your message here...",
-        "submit": "Submit",
+        "submit": "Sign the guestbook",
         "error": {
           "title": "Could not submit message",
           "rate-limit": "You can only post 3 messages every 10 minutes."
-        }
+        },
+        "label": "Message",
+        "rate-hint": "3 messages per 10 minutes"
       },
       "auth": {
         "sign-in-prompt": "Please sign in to leave a message.",
@@ -63,16 +83,24 @@
         "sign-in-google": "Sign in with Google",
         "signed-in-as": "Signed in as",
         "sign-out": "Sign Out"
-      }
+      },
+      "delete": "Delete message"
     },
     "home": {
       "no-projects": "No projects found.",
-      "more-projects": "More Projects",
-      "greeting": "Hi, I'm",
       "name": "Alexander Konietzko",
-      "title": "Software Engineer and Computer Science Student",
-      "tagline": "Mostly TypeScript and C#, sometimes Go or Rust but preferably things I use myself every day.",
-      "projects": "Projects"
+      "eyebrow": "North Rhine-Westphalia, Germany · software engineer · M.Sc. student",
+      "tagline": "I build software I use myself every day — mostly TypeScript and C#, sometimes Go or Rust.",
+      "see-projects": "See projects",
+      "portrait-hint": "click me",
+      "work": "Work",
+      "work-text": "Working student, software development at <netgo>netgo</netgo>",
+      "study": "Study",
+      "study-text": "M.Sc. Computer Science – Intelligent Systems, <wh>Westfälische Hochschule</wh>",
+      "off": "Off the keyboard",
+      "off-text": "Piano, Jiu Jitsu (1st Dan, youth coach), and a smart home that should one day run itself",
+      "selected-projects": "Selected projects",
+      "all-projects": "All projects"
     },
     "privacy": {
       "title": "Privacy Policy",
@@ -80,9 +108,12 @@
       "intro": "This privacy policy explains how personal data is collected, used, and protected when you visit this website."
     },
     "not-found": {
-      "title": "Page Not Found",
-      "description": "The page you're looking for doesn't exist or has been moved.",
-      "back-home": "Back to Home"
+      "eyebrow": "error 404",
+      "title": "This page doesn't exist.",
+      "description": "It may have moved, or never was. The shell is real, by the way. Type <code>help</code>.",
+      "back-home": "Back home",
+      "terminal": "Terminal",
+      "input": "Shell command"
     },
     "error": {
       "title": "Something went wrong",
@@ -100,5 +131,37 @@
       "links-title": "Liability for Links",
       "links": "This website contains links to external third-party websites over whose content I have no influence. Therefore, no guarantee can be given for this third-party content. The respective provider or operator of the linked pages is always responsible for their content."
     }
+  },
+  "secrets": {
+    "found": "Secret found: {name}",
+    "progress": "{found} of {total} secrets found",
+    "all-found": "All secrets found. Leave a note in the guestbook!",
+    "names": {
+      "palette": "sudo",
+      "lights": "Smart home",
+      "piano": "Für Elise",
+      "konami": "Terminal mode",
+      "shell": "Hidden shell",
+      "portrait": "Ippon",
+      "console": "Console"
+    },
+    "lights-takeover": "Unusual switching detected. Your smart home is taking over.",
+    "ippon": "Ippon!"
+  },
+  "palette": {
+    "title": "Command palette",
+    "placeholder": "Type a command or search…",
+    "go-to": "Go to",
+    "actions": "Actions",
+    "secret": "Secret commands · {found} of {total} found",
+    "toggle-theme": "Toggle the lights",
+    "switch-language": "Auf Deutsch wechseln",
+    "hire": "Opens an email draft. Bold move. I like it.",
+    "lights": "Hand the house over to the smart home.",
+    "locked-piano": "Not found yet. Try the footer piano.",
+    "locked-konami": "Not found yet. Some things only open with a code.",
+    "empty": "No results.",
+    "move": "move",
+    "run": "run"
   }
 }

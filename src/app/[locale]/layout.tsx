@@ -11,6 +11,8 @@ import { Metadata } from 'next';
 import { Footer } from '@/components/footer';
 import { EasterEgg } from '@/components/easter-egg';
 import { Toaster } from '@/components/ui/toast';
+import { SecretsProvider } from '@/components/secrets/secrets-provider';
+import { CommandPalette } from '@/components/command-palette';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -27,8 +29,8 @@ export const viewport: Viewport = {
   width: 'device-width',
   colorScheme: 'light dark',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#09090b' },
+    { media: '(prefers-color-scheme: light)', color: '#fbfbfa' },
+    { media: '(prefers-color-scheme: dark)', color: '#0f0f13' },
   ],
 };
 
@@ -119,12 +121,15 @@ export default async function LocaleLayout({
           enableSystem
           disableTransitionOnChange>
           <NextIntlClientProvider>
-            <EasterEgg />
-            <div className="flex min-h-screen flex-col">
-              <Navbar />
-              <main className="flex-1">{children}</main>
-              <Footer />
-            </div>
+            <SecretsProvider>
+              <EasterEgg />
+              <CommandPalette />
+              <div className="flex min-h-screen flex-col">
+                <Navbar />
+                <main className="flex-1">{children}</main>
+                <Footer />
+              </div>
+            </SecretsProvider>
           </NextIntlClientProvider>
           <AnalyticsWrapper />
           <Toaster />
