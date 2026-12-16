@@ -7,72 +7,109 @@
       "home": "Home",
       "about": "About",
       "projects": "Projects",
-      "guestbook": "Guestbook"
+      "guestbook": "Guestbook",
+      "menu": "Navigation Menu"
+    },
+    "theme": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System",
+      "toggle": "Toggle theme"
+    },
+    "language": {
+      "toggle": "Switch language"
     },
     "footer": {
       "rights": "All rights reserved.",
       "privacy": "Privacy",
-      "imprint": "Imprint"
+      "imprint": "Imprint",
+      "piano-hint": "Open hidden piano studio"
     }
   },
   "pages": {
     "about": {
-      "title": "About me",
-      "bio": "Hi, I'm Alex. I'm {age} years old and come from North Rhine-Westphalia, Germany.<br></br><br></br> I work as a working student software developer at <netgo>netgo</netgo>. Alongside that, I'm pursuing my Master's degree in Computer Science – Intelligent Systems at <wh>Westfälische Hochschule</wh>.<br></br><br></br> In my free time, I play piano and train Jiu Jitsu, where I hold a 1st Dan and also coach youth.<br></br><br></br>I also work on my own smart home with Home Assistant. My dream is to turn it into an autonomous, intelligent system that regulates itself through AI",
+      "title": "About",
+      "bio": "Hi, I'm Alex. I'm {age} years old and come from North Rhine-Westphalia, Germany.<br></br><br></br> I work as a working student software developer at <netgo>netgo</netgo>. Alongside that, I'm pursuing my Master's degree in Computer Science – Intelligent Systems at <wh>Westfälische Hochschule</wh>.<br></br><br></br> In my free time, I play piano and train Jiu Jitsu, where I hold a 1st Dan and also coach youth.<br></br><br></br>I also work on my own smart home with Home Assistant. My dream is to turn it into an autonomous, intelligent system that regulates itself through AI.",
       "netgo-description": "IT service company and managed service provider from Germany.",
       "netgo-link": "Visit netgo.de",
       "wh-description": "University of Applied Sciences in North Rhine-Westphalia offering various Bachelor's and Master's programs.",
       "wh-link": "Visit w-hs.de",
-      "skillsTitle": "Skills",
+      "skillsTitle": "Tools & Stack",
       "languages": "Languages",
       "frameworks": "Frameworks & Libraries",
-      "tools": "Tools & Platforms",
-      "experienceTitle": "Experience",
-      "my-projects": "My Projects"
+      "tools": "Infrastructure & Tools",
+      "experienceTitle": "Overview",
+      "my-projects": "View projects",
+      "glance": {
+        "work": "Work",
+        "work-role": "Working Student Software Developer",
+        "education": "Education",
+        "education-degree": "M.Sc. Computer Science – Intelligent Systems",
+        "beyond": "Beyond Code",
+        "beyond-list": "Piano · Jiu Jitsu (1st Dan & Youth Coach) · Home Assistant"
+      }
     },
     "projects": {
       "title": "Projects",
-      "description": "Overview of my GitHub projects and statistics.",
+      "description": "Selected open-source work and live GitHub activity.",
       "no-projects": "No projects found.",
-      "all-repos": "All Repositories",
+      "all-repos": "All repositories on GitHub",
+      "live": "Live",
+      "source": "Source",
       "stats": {
-        "title": "My GitHub Stats",
-        "stars": "Total Stars Earned",
-        "commits": "Total Commits",
-        "prs": "Total PRs",
-        "issues": "Total Issues",
-        "contributed": "Contributed to",
+        "title": "GitHub Activity",
+        "stars": "Stars",
+        "commits": "Commits",
+        "prs": "Pull Requests",
+        "issues": "Issues",
+        "contributed": "Contributed",
         "top-languages": "Top Languages"
       }
     },
     "guestbook": {
       "title": "Guestbook",
-      "description": "Leave a message or feedback about my portfolio or projects.",
-      "no-messages": "No messages yet.",
+      "description": "Leave a short note, feedback, or just say hello.",
+      "no-messages": "No messages yet. Be the first to sign.",
+      "delete-aria": "Delete message",
       "form": {
-        "placeholder": "Write your message here...",
-        "submit": "Submit",
+        "placeholder": "Write your message...",
+        "submit": "Sign",
         "error": {
           "title": "Could not submit message",
           "rate-limit": "You can only post 3 messages every 10 minutes."
         }
       },
       "auth": {
-        "sign-in-prompt": "Please sign in to leave a message.",
-        "sign-in-github": "Sign in with GitHub",
-        "sign-in-google": "Sign in with Google",
+        "sign-in-prompt": "Sign in to leave a message in the guestbook.",
+        "sign-in-github": "Continue with GitHub",
+        "sign-in-google": "Continue with Google",
         "signed-in-as": "Signed in as",
-        "sign-out": "Sign Out"
+        "sign-out": "Sign out",
+        "last-used": "Last used"
       }
     },
     "home": {
       "no-projects": "No projects found.",
-      "more-projects": "More Projects",
+      "more-projects": "All projects",
       "greeting": "Hi, I'm",
       "name": "Alexander Konietzko",
-      "title": "Software Engineer and Computer Science Student",
-      "tagline": "Mostly TypeScript and C#, sometimes Go or Rust but preferably things I use myself every day.",
-      "projects": "Projects"
+      "title": "Software Engineer & Computer Science Student",
+      "tagline": "Mostly TypeScript and C#, sometimes Go or Rust — preferably building things I use myself every day.",
+      "projects": "Selected Projects",
+      "location": "NRW, Germany",
+      "about-link": "More about me",
+      "copy-email": "Copy email",
+      "email-copied": "Email copied to clipboard",
+      "now": {
+        "work-label": "Work",
+        "work-value": "Software Dev at netgo",
+        "study-label": "Study",
+        "study-value": "M.Sc. Intelligent Systems",
+        "stack-label": "Stack",
+        "stack-value": "TypeScript · C# · Go · Rust"
+      },
+      "guestbook-cta-prefix": "Stopping by?",
+      "guestbook-cta-link": "Leave a note in the guestbook"
     },
     "privacy": {
       "title": "Privacy Policy",
@@ -99,6 +136,29 @@
       "disclaimer": "The contents of this website have been created with the utmost care. However, no guarantee can be given for the correctness, completeness, and timeliness of the content. As a service provider, I am responsible for my own content on these pages under general law. However, I am not obligated to monitor transmitted or stored third-party information or to investigate circumstances that indicate illegal activity.",
       "links-title": "Liability for Links",
       "links": "This website contains links to external third-party websites over whose content I have no influence. Therefore, no guarantee can be given for this third-party content. The respective provider or operator of the linked pages is always responsible for their content."
+    }
+  },
+  "easter-egg": {
+    "title": "Indigo Keys",
+    "subtitle": "Hidden Studio",
+    "close": "Close studio",
+    "sustain": "Sustain",
+    "octave": "Octave",
+    "voice-felt": "Felt",
+    "voice-rhodes": "Electric",
+    "voice-chiptune": "8-Bit",
+    "play-demo": "Listen",
+    "stop-demo": "Stop",
+    "practice": "Follow",
+    "practice-done-title": "Bravo",
+    "practice-done-desc": "You played \"{song}\" — Blueprint mode unlocked.",
+    "blueprint": "Blueprint",
+    "keyboard-hint": "Keys A–' to play · Space for sustain · Esc to close",
+    "ready": "Play a key",
+    "songs": {
+      "indigo": "Indigo Nocturne",
+      "gymnopedie": "Gymnopédie No. 1",
+      "elise": "Für Elise"
     }
   }
 }

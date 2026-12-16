@@ -33,7 +33,7 @@ export function GuestbookForm() {
 
   return (
     <form ref={formRef} action={handleSubmit}>
-      <InputGroup className="h-10">
+      <InputGroup className="h-11 rounded-xl border-border/80 bg-card/50 transition-colors focus-within:border-primary/50">
         <InputGroupInput
           name="message"
           placeholder={t('placeholder')}
@@ -41,7 +41,7 @@ export function GuestbookForm() {
           maxLength={500}
         />
         <InputGroupAddon align="inline-end">
-          <InputGroupButton variant="secondary" size="sm" type="submit">
+          <InputGroupButton variant="default" size="sm" type="submit">
             {t('submit')}
           </InputGroupButton>
         </InputGroupAddon>

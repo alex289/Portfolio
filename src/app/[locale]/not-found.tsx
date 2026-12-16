@@ -9,16 +9,23 @@ export default function NotFound() {
   const t = useTranslations('pages.not-found');
 
   return (
-    <section className="mx-auto flex max-w-4xl flex-col items-center justify-center px-6 py-32 text-center">
-      <h1 className="text-6xl font-bold tracking-tight">404</h1>
-      <h2 className="mt-4 text-2xl font-semibold">{t('title')}</h2>
-      <p className="mt-2 max-w-md text-muted-foreground">{t('description')}</p>
-      <Link href="/">
-        <Button variant="outline" className="mt-8">
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          {t('back-home')}
-        </Button>
-      </Link>
+    <section className="animate-fade-up mx-auto flex max-w-3xl flex-col items-start justify-center px-6 py-28 sm:py-36">
+      <p className="font-mono text-xs tracking-wider text-primary">404</p>
+      <h1 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-foreground">
+        {t('title')}
+      </h1>
+      <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+        {t('description')}
+      </p>
+      <Button
+        variant="outline"
+        size="sm"
+        className="mt-6"
+        nativeButton={false}
+        render={<Link href="/" />}>
+        <ArrowLeft className="size-3.5" />
+        <span>{t('back-home')}</span>
+      </Button>
     </section>
   );
 }

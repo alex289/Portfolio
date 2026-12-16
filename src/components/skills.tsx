@@ -147,12 +147,12 @@ export const skills = {
     <svg key="nextjs" viewBox="0 0 128 128" className="size-10">
       <circle cx="64" cy="64" r="64"></circle>
       <path
-        fill="url(#a)"
+        fill="url(#nextjs-a)"
         d="M106.317 112.014 49.167 38.4H38.4v51.179h8.614v-40.24l52.54 67.884a64.216 64.216 0 0 0 6.763-5.209z"></path>
-      <path fill="url(#b)" d="M81.778 38.4h8.533v51.2h-8.533z"></path>
+      <path fill="url(#nextjs-b)" d="M81.778 38.4h8.533v51.2h-8.533z"></path>
       <defs>
         <linearGradient
-          id="a"
+          id="nextjs-a"
           x1="109"
           x2="144.5"
           y1="116.5"
@@ -163,7 +163,7 @@ export const skills = {
           <stop offset="1" stopColor="#fff" stopOpacity="0"></stop>
         </linearGradient>
         <linearGradient
-          id="b"
+          id="nextjs-b"
           x1="121"
           x2="120.799"
           y1="54"
@@ -182,10 +182,10 @@ export const skills = {
         fill="#38bdf8"></path>
     </svg>,
 
-    <svg key="astro" viewBox="0 0 128 128">
+    <svg key="astro" viewBox="0 0 128 128" className="size-10">
       <defs>
         <linearGradient
-          id="a"
+          id="astro-a"
           x1="882.997"
           x2="638.955"
           y1="27.113"
@@ -196,7 +196,7 @@ export const skills = {
           <stop offset="1" stopColor="#150426"></stop>
         </linearGradient>
         <linearGradient
-          id="b"
+          id="astro-b"
           x1="1001.68"
           x2="790.326"
           y1="652.45"
@@ -208,13 +208,13 @@ export const skills = {
         </linearGradient>
       </defs>
       <path
-        fill="url(#a)"
+        fill="url(#astro-a)"
         d="M81.504 9.465c.973 1.207 1.469 2.836 2.457 6.09l21.656 71.136a90.079 90.079 0 0 0-25.89-8.765L65.629 30.28a1.833 1.833 0 0 0-3.52.004L48.18 77.902a90.104 90.104 0 0 0-26.003 8.778l21.758-71.14c.996-3.25 1.492-4.876 2.464-6.083a8.023 8.023 0 0 1 3.243-2.398c1.433-.575 3.136-.575 6.535-.575H71.72c3.402 0 5.105 0 6.543.579a7.988 7.988 0 0 1 3.242 2.402Zm0 0"></path>
       <path
         fill="#ff5d01"
         d="M84.094 90.074c-3.57 3.055-10.696 5.137-18.903 5.137-10.07 0-18.515-3.137-20.754-7.356-.8 2.418-.98 5.184-.98 6.954 0 0-.527 8.675 5.508 14.71a5.671 5.671 0 0 1 5.672-5.671c5.37 0 5.367 4.683 5.363 8.488v.336c0 5.773 3.527 10.719 8.543 12.805a11.62 11.62 0 0 1-1.172-5.098c0-5.508 3.23-7.555 6.988-9.938 2.989-1.894 6.309-4 8.594-8.222a15.513 15.513 0 0 0 1.875-7.41 15.55 15.55 0 0 0-.734-4.735Zm0 0"></path>
       <path
-        fill="url(#b)"
+        fill="url(#astro-b)"
         d="M84.094 90.074c-3.57 3.055-10.696 5.137-18.903 5.137-10.07 0-18.515-3.137-20.754-7.356-.8 2.418-.98 5.184-.98 6.954 0 0-.527 8.675 5.508 14.71a5.671 5.671 0 0 1 5.672-5.671c5.37 0 5.367 4.683 5.363 8.488v.336c0 5.773 3.527 10.719 8.543 12.805a11.62 11.62 0 0 1-1.172-5.098c0-5.508 3.23-7.555 6.988-9.938 2.989-1.894 6.309-4 8.594-8.222a15.513 15.513 0 0 0 1.875-7.41 15.55 15.55 0 0 0-.734-4.735Zm0 0"></path>
     </svg>,
 
@@ -2761,3 +2761,33 @@ export const skills = {
     </svg>,
   ],
 } as const;
+
+export const skillLabels: Record<string, string> = {
+  typescript: 'TypeScript',
+  javascript: 'JavaScript',
+  python: 'Python',
+  go: 'Go',
+  rust: 'Rust',
+  csharp: 'C#',
+  html5: 'HTML5',
+  css3: 'CSS3',
+  java: 'Java',
+  typst: 'Typst',
+  react: 'React',
+  nextjs: 'Next.js',
+  tailwind: 'Tailwind CSS',
+  astro: 'Astro',
+  dotnet: '.NET',
+  shadcn: 'shadcn/ui',
+  git: 'Git',
+  docker: 'Docker',
+  kubernetes: 'Kubernetes',
+  terraform: 'Terraform',
+  postgres: 'PostgreSQL',
+  vercel: 'Vercel',
+  redis: 'Redis',
+  rabbitmq: 'RabbitMQ',
+  github: 'GitHub',
+  linux: 'Linux',
+  traefik: 'Traefik',
+};

@@ -48,85 +48,171 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --background: oklch(0.994 0.0015 277);
+  --foreground: oklch(0.145 0.008 277);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: oklch(0.145 0.008 277);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.51 0.23 277);
-  --primary-foreground: oklch(0.96 0.02 272);
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.58 0.22 27);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --popover-foreground: oklch(0.145 0.008 277);
+  --primary: oklch(0.5 0.21 277);
+  --primary-foreground: oklch(0.985 0.01 277);
+  --secondary: oklch(0.962 0.004 277);
+  --secondary-foreground: oklch(0.22 0.01 277);
+  --muted: oklch(0.962 0.004 277);
+  --muted-foreground: oklch(0.49 0.012 277);
+  --accent: oklch(0.955 0.012 277);
+  --accent-foreground: oklch(0.2 0.01 277);
+  --destructive: oklch(0.57 0.21 25);
+  --border: oklch(0.915 0.005 277);
+  --input: oklch(0.915 0.005 277);
+  --ring: oklch(0.5 0.21 277 / 40%);
   --chart-1: oklch(0.79 0.1 275);
   --chart-2: oklch(0.68 0.16 277);
   --chart-3: oklch(0.59 0.2 277);
-  --chart-4: oklch(0.51 0.23 277);
-  --chart-5: oklch(0.46 0.21 277);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.51 0.23 277);
-  --sidebar-primary-foreground: oklch(0.96 0.02 272);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --chart-4: oklch(0.5 0.21 277);
+  --chart-5: oklch(0.45 0.19 277);
+  --radius: 0.5rem;
+  --sidebar: oklch(0.985 0.002 277);
+  --sidebar-foreground: oklch(0.145 0.008 277);
+  --sidebar-primary: oklch(0.5 0.21 277);
+  --sidebar-primary-foreground: oklch(0.985 0.01 277);
+  --sidebar-accent: oklch(0.955 0.012 277);
+  --sidebar-accent-foreground: oklch(0.2 0.01 277);
+  --sidebar-border: oklch(0.915 0.005 277);
+  --sidebar-ring: oklch(0.5 0.21 277 / 40%);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.59 0.2 277);
-  --primary-foreground: oklch(0.96 0.02 272);
-  --secondary: oklch(0.274 0.006 286.033);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.371 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --background: oklch(0.13 0.005 277);
+  --foreground: oklch(0.96 0.004 277);
+  --card: oklch(0.165 0.007 277);
+  --card-foreground: oklch(0.96 0.004 277);
+  --popover: oklch(0.175 0.008 277);
+  --popover-foreground: oklch(0.96 0.004 277);
+  --primary: oklch(0.65 0.17 277);
+  --primary-foreground: oklch(0.985 0.01 277);
+  --secondary: oklch(0.21 0.008 277);
+  --secondary-foreground: oklch(0.95 0.004 277);
+  --muted: oklch(0.2 0.007 277);
+  --muted-foreground: oklch(0.66 0.01 277);
+  --accent: oklch(0.22 0.018 277);
+  --accent-foreground: oklch(0.96 0.004 277);
+  --destructive: oklch(0.68 0.19 22);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 13%);
+  --ring: oklch(0.65 0.17 277 / 45%);
   --chart-1: oklch(0.79 0.1 275);
   --chart-2: oklch(0.68 0.16 277);
-  --chart-3: oklch(0.59 0.2 277);
-  --chart-4: oklch(0.51 0.23 277);
-  --chart-5: oklch(0.46 0.21 277);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.68 0.16 277);
-  --sidebar-primary-foreground: oklch(0.96 0.02 272);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --chart-3: oklch(0.65 0.17 277);
+  --chart-4: oklch(0.51 0.21 277);
+  --chart-5: oklch(0.46 0.19 277);
+  --sidebar: oklch(0.165 0.007 277);
+  --sidebar-foreground: oklch(0.96 0.004 277);
+  --sidebar-primary: oklch(0.65 0.17 277);
+  --sidebar-primary-foreground: oklch(0.985 0.01 277);
+  --sidebar-accent: oklch(0.22 0.018 277);
+  --sidebar-accent-foreground: oklch(0.96 0.004 277);
+  --sidebar-border: oklch(1 0 0 / 9%);
+  --sidebar-ring: oklch(0.65 0.17 277 / 45%);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
+
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
   }
+
+  body {
+    @apply bg-background font-sans text-foreground;
+    font-feature-settings:
+      'cv02' 1,
+      'cv03' 1,
+      'cv04' 1,
+      'cv11' 1;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklch, var(--primary) 18%, transparent);
+    color: var(--foreground);
+  }
+
   button:not(:disabled),
   [role='button']:not(:disabled) {
     @apply cursor-pointer;
   }
+}
+
+/* Whisper-subtle indigo top ambiance */
+.page-ambient {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 360px;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    65% 100% at 50% -15%,
+    color-mix(in oklch, var(--primary) 7%, transparent),
+    transparent 72%
+  );
+}
+
+.dark .page-ambient {
+  background: radial-gradient(
+    65% 100% at 50% -15%,
+    color-mix(in oklch, var(--primary) 11%, transparent),
+    transparent 72%
+  );
+}
+
+/* Architectural Blueprint Mode (unlocked via Easter Egg) */
+body.studio-blueprint {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklch, var(--primary) 6%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklch, var(--primary) 6%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 28px 28px;
+}
+
+.dark body.studio-blueprint,
+body.studio-blueprint:where(.dark *) {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklch, var(--primary) 8%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklch, var(--primary) 8%, transparent) 1px,
+      transparent 1px
+    );
+}
+
+@keyframes subtle-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: subtle-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @property --holo-x {
@@ -164,11 +250,17 @@
     position: relative;
     overflow: hidden;
     border-radius: inherit;
-    transform: rotateY(calc((var(--holo-x) - 0.5) * 24deg))
-      rotateX(calc((var(--holo-y) - 0.5) * -24deg))
-      scale(calc(1 + var(--holo-active) * 0.04));
-    box-shadow: 0 18px 40px -22px
-      rgb(0 0 0 / calc(0.3 + var(--holo-active) * 0.35));
+    transform: rotateY(calc((var(--holo-x) - 0.5) * 20deg))
+      rotateX(calc((var(--holo-y) - 0.5) * -20deg))
+      scale(calc(1 + var(--holo-active) * 0.035));
+    box-shadow:
+      0 14px 32px -18px rgb(0 0 0 / calc(0.24 + var(--holo-active) * 0.28)),
+      0 0 0 1px
+        color-mix(
+          in oklch,
+          var(--primary) calc(var(--holo-active) * 35%),
+          var(--border)
+        );
     will-change: transform;
   }
 
@@ -189,33 +281,32 @@
     background: linear-gradient(
       110deg,
       transparent 38%,
-      rgb(255 255 255 / 0.5) 50%,
+      rgb(255 255 255 / 0.42) 50%,
       transparent 62%
     );
     background-size: 280% 100%;
     mix-blend-mode: overlay;
-    opacity: calc(0.5 * (1 - var(--holo-active)));
-    animation: holo-sweep 7s ease-in-out infinite;
+    opacity: calc(0.4 * (1 - var(--holo-active)));
+    animation: holo-sweep 8s ease-in-out infinite;
   }
 
   .holo-card__shine {
     background-image:
       repeating-linear-gradient(
         0deg,
-        rgb(255 119 115) 0%,
-        rgb(255 237 95) 8%,
-        rgb(168 255 95) 16%,
-        rgb(131 255 247) 24%,
-        rgb(120 148 255) 32%,
-        rgb(216 117 255) 40%,
-        rgb(255 119 115) 48%
+        rgb(129 140 248) 0%,
+        rgb(165 180 252) 10%,
+        rgb(131 255 247) 20%,
+        rgb(196 181 253) 30%,
+        rgb(99 102 241) 40%,
+        rgb(129 140 248) 50%
       ),
       repeating-linear-gradient(
         125deg,
         #0e152e 0%,
-        hsl(180 10% 60%) 3.8%,
-        hsl(180 29% 66%) 4.5%,
-        hsl(180 10% 60%) 5.2%,
+        hsl(230 16% 62%) 3.8%,
+        hsl(238 35% 70%) 4.5%,
+        hsl(230 16% 62%) 5.2%,
         #0e152e 10%,
         #0e152e 12%
       ),
@@ -236,26 +327,26 @@
         calc(50% + (var(--holo-y) - 0.5) * -100%),
       center center;
     mix-blend-mode: color-dodge;
-    filter: brightness(0.9) contrast(1.6) saturate(1.3);
-    opacity: calc(var(--holo-active) * 0.6);
+    filter: brightness(0.92) contrast(1.45) saturate(1.15);
+    opacity: calc(var(--holo-active) * 0.55);
   }
 
   .holo-card__glare {
     background: radial-gradient(
       farthest-corner circle at var(--holo-mx) var(--holo-my),
-      rgb(255 255 255 / 0.55) 8%,
-      rgb(255 255 255 / 0.2) 30%,
-      rgb(0 0 0 / 0.5) 95%
+      rgb(255 255 255 / 0.5) 8%,
+      rgb(255 255 255 / 0.18) 30%,
+      rgb(0 0 0 / 0.45) 95%
     );
     mix-blend-mode: overlay;
-    filter: brightness(0.95) contrast(1.15);
-    opacity: calc(var(--holo-active) * 0.7);
+    filter: brightness(0.95) contrast(1.1);
+    opacity: calc(var(--holo-active) * 0.65);
   }
 
   .holo-card__sparkle {
     background-image:
       radial-gradient(circle at 50% 50%, #fff 0.5px, transparent 1.2px),
-      radial-gradient(circle at 50% 50%, #fff 0.4px, transparent 1px);
+      radial-gradient(circle at 50% 50%, #c7d2fe 0.4px, transparent 1px);
     background-size:
       9px 9px,
       14px 14px;
@@ -268,7 +359,7 @@
       transparent 40%
     );
     mix-blend-mode: color-dodge;
-    opacity: calc(var(--holo-active) * 0.55);
+    opacity: calc(var(--holo-active) * 0.5);
   }
 
   @keyframes holo-sweep {
@@ -283,6 +374,9 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .animate-fade-up {
+      animation: none;
+    }
     .holo-card,
     .holo-card__inner {
       transition: none;
