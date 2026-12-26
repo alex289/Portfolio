@@ -1,7 +1,7 @@
 'use client';
 
 import { Blobatar } from '@blobatar/react';
-import { useFormatter } from 'next-intl';
+import { useFormatter, useTranslations } from 'next-intl';
 import { Button } from '../ui/button';
 import { Trash2 } from 'lucide-react';
 import { deleteMessage } from '@/app/[locale]/guestbook/actions';
@@ -17,11 +17,12 @@ type Message = {
 
 export function GuestbookMessages({ messages }: { messages: Message[] }) {
   const format = useFormatter();
+  const t = useTranslations('pages.guestbook');
 
   return (
-    <div className="flex flex-col gap-3 space-y-4">
+    <ul className="divide-y">
       {messages.map((msg) => (
-        <div key={msg.id} className="flex gap-3">
+        <li key={msg.id} className="flex gap-3 px-5 py-4">
           <Blobatar
             name={msg.createdBy}
             animate="hover"
@@ -46,14 +47,16 @@ export function GuestbookMessages({ messages }: { messages: Message[] }) {
           </div>
           {msg.isOwn ? (
             <Button
-              variant="destructive"
-              size="sm"
+              variant="ghost"
+              size="icon-sm"
+              className="text-muted-foreground hover:text-destructive"
+              aria-label={t('delete')}
               onClick={async () => await deleteMessage(msg.id)}>
-              <Trash2 className="h-4 w-4" />
+              <Trash2 />
             </Button>
           ) : null}
-        </div>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

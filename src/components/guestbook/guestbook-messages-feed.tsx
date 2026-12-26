@@ -11,7 +11,9 @@ export async function GuestbookMessagesFeed() {
 
   if (messages.length === 0) {
     return (
-      <p className="text-center text-muted-foreground">{t('no-messages')}</p>
+      <p className="py-12 text-center text-sm text-muted-foreground">
+        {t('no-messages')}
+      </p>
     );
   }
 
@@ -20,10 +22,10 @@ export async function GuestbookMessagesFeed() {
 
 export function GuestbookMessagesSkeleton() {
   return (
-    <div className="flex flex-col gap-3 space-y-4">
+    <div className="divide-y">
       {Array.from({ length: 3 }).map((_, i) => (
-        <div key={i} className="flex gap-3">
-          <Skeleton className="h-8 w-8 shrink-0 rounded-full" />
+        <div key={i} className="flex gap-3 px-5 py-4">
+          <Skeleton className="size-10 shrink-0 rounded-full" />
           <div className="min-w-0 flex-1 space-y-2">
             <div className="flex items-baseline gap-2">
               <Skeleton className="h-3 w-24" />

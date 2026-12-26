@@ -1,5 +1,6 @@
-import { ProjectCard } from '@/components/projects/project-card';
-import Stats from '@/components/projects/stats';
+import { PageHeader } from '@/components/page-header';
+import { ProjectRow } from '@/components/projects/project-row';
+import { StatStrip, TopLanguages } from '@/components/projects/stats';
 import { Button } from '@/components/ui/button';
 import { routing } from '@/i18n/routing';
 import { getProjects, getStats } from '@/lib/github';
@@ -24,33 +25,50 @@ export default async function Projects() {
   ]);
 
   return (
-    <section className="mx-auto max-w-4xl px-6 py-8">
-      <h1 className="text-3xl font-bold tracking-tight">{t('title')}</h1>
-      <p className="mt-2 mb-4 text-muted-foreground">{t('description')}</p>
+    <>
+      <PageHeader title={t('title')} description={t('description')} />
 
-      {stats ? <Stats stats={stats} /> : null}
+      {stats && <StatStrip stats={stats} />}
 
-      {projects.length > 0 ? (
-        projects.map((project) => (
-          <div key={project.name} className="mt-8">
-            <ProjectCard project={project} />
+      <div className="mt-4 grid items-start gap-4 @4xl:grid-cols-[minmax(0,1fr)_17rem]">
+        <section className="overflow-hidden rounded-xl border bg-card shadow-xs">
+          {projects.length > 0 ? (
+            <ul className="divide-y">
+              {projects.map((project, index) => (
+                <ProjectRow
+                  key={project.name}
+                  project={project}
+                  index={index}
+                />
+              ))}
+            </ul>
+          ) : (
+            <p className="py-12 text-center text-sm text-muted-foreground">
+              {t('no-projects')}
+            </p>
+          )}
+          <div className="border-t bg-muted/40 px-3 py-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              nativeButton={false}
+              render={
+                <a
+                  href="https://github.com/alex289?tab=repositories"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                />
+              }>
+              {t('all-repos')}
+              <ArrowRight />
+            </Button>
           </div>
-        ))
-      ) : (
-        <p className="mt-12 text-center text-muted-foreground">
-          {t('no-projects')}
-        </p>
-      )}
+        </section>
 
-      <a
-        href="https://github.com/alex289?tab=repositories"
-        target="_blank"
-        rel="noreferrer noopener">
-        <Button variant="ghost" className="mt-6">
-          {t('all-repos')}
-          <ArrowRight strokeWidth={1.5} className="ml-1" />
-        </Button>
-      </a>
-    </section>
+        {stats && stats.topLanguages.length > 0 && (
+          <TopLanguages languages={stats.topLanguages} />
+        )}
+      </div>
+    </>
   );
 }

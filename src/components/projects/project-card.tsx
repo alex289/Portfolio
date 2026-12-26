@@ -1,81 +1,33 @@
-import { Home, StarIcon } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
 import type { Project } from '@/lib/github';
-import GitHubIcon from '../icons/github';
-import { Button } from '../ui/button';
+import { ProjectCover } from './project-cover';
+import { ProjectHomepage, ProjectLanguage, ProjectStars } from './project-meta';
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({
+  project,
+  index,
+}: {
+  project: Project;
+  index: number;
+}) {
   return (
-    <Card className="flex flex-col">
-      <CardHeader>
-        <CardAction className="flex gap-3">
-          {project.homepage && (
-            <Button
-              variant="outline"
-              nativeButton={false}
-              render={
-                <a
-                  href={project.homepage}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-                />
-              }>
-              <Home className="h-4 w-4 text-black dark:text-white" />
-            </Button>
-          )}
-          <Button
-            variant="outline"
-            nativeButton={false}
-            render={
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-              />
-            }>
-            <GitHubIcon className="h-4 w-4 text-black dark:text-white" />
-          </Button>
-        </CardAction>
-        <CardTitle className="text-lg">{project.name}</CardTitle>
-        <CardDescription className="max-w-2xl">
-          {project.description}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-wrap content-center gap-2">
-        {project.topics.map((topic) => (
-          <Badge key={topic} variant="outline">
-            {topic}
-          </Badge>
-        ))}
-      </CardContent>
-      <CardFooter className="flex gap-10">
-        <div className="flex items-center">
-          {project.language.color !== '' && (
-            <div
-              className="mr-2 inline-block h-3 w-3 rounded-full"
-              style={{ backgroundColor: project.language.color }}></div>
-          )}
-          {project.language.name}
+    <article className="group relative flex flex-col overflow-hidden rounded-xl border bg-card shadow-xs transition-shadow hover:shadow-md has-[a:focus-visible]:ring-3 has-[a:focus-visible]:ring-ring/50">
+      <a
+        href={project.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="outline-none after:absolute after:inset-0">
+        <ProjectCover name={project.name} index={index} />
+      </a>
+      <div className="flex flex-1 flex-col gap-4 p-5 pt-4">
+        <p className="text-sm text-muted-foreground">{project.description}</p>
+        <div className="mt-auto flex h-4 items-center gap-4 text-xs text-muted-foreground">
+          <ProjectLanguage language={project.language} />
+          <ProjectStars count={project.stargazerCount} />
+          <span className="ml-auto">
+            <ProjectHomepage project={project} />
+          </span>
         </div>
-
-        {project.stargazerCount > 0 && (
-          <div className="flex items-center">
-            <StarIcon className="mr-2 h-5 w-5 text-primary" />
-            {project.stargazerCount}
-          </div>
-        )}
-      </CardFooter>
-    </Card>
+      </div>
+    </article>
   );
 }

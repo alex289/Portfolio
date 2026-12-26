@@ -1,7 +1,7 @@
 export default function EnglishPrivacy() {
   return (
     <>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m716">
+      <h2 className="text-lg font-semibold tracking-tight" id="m716">
         Preamble
       </h2>
       <p>
@@ -16,14 +16,14 @@ export default function EnglishPrivacy() {
       </p>
       <p>The terms used are not gender-specific.</p>
       <p>Last updated: March 1, 2026</p>
-      <h2 className="text-2xl font-semibold tracking-tight" id="mOverview">
+      <h2 className="text-lg font-semibold tracking-tight" id="mOverview">
         Overview of Processing Activities
       </h2>
       <p>
         The following overview summarizes the types of data processed and the
         purposes of their processing, and refers to the data subjects.
       </p>
-      <h3 className="text-1xl font-semibold tracking-tight">
+      <h3 className="text-base font-semibold tracking-tight">
         Types of Data Processed
       </h3>
       <ul>
@@ -34,7 +34,7 @@ export default function EnglishPrivacy() {
         <li>Meta, communication and procedural data.</li>
         <li>Log data.</li>
       </ul>
-      <h3 className="text-1xl font-semibold tracking-tight">
+      <h3 className="text-base font-semibold tracking-tight">
         Categories of Data Subjects
       </h3>
       <ul>
@@ -42,7 +42,7 @@ export default function EnglishPrivacy() {
         <li>Users.</li>
         <li>Third parties.</li>
       </ul>
-      <h3 className="text-1xl font-semibold tracking-tight">
+      <h3 className="text-base font-semibold tracking-tight">
         Purposes of Processing
       </h3>
       <ul>
@@ -60,7 +60,7 @@ export default function EnglishPrivacy() {
         <li>Information technology infrastructure.</li>
         <li>Public relations.</li>
       </ul>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m2427">
+      <h2 className="text-lg font-semibold tracking-tight" id="m2427">
         Applicable Legal Bases
       </h2>
       <p>
@@ -110,7 +110,7 @@ export default function EnglishPrivacy() {
         State data protection laws of the individual German federal states may
         also apply.
       </p>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m27">
+      <h2 className="text-lg font-semibold tracking-tight" id="m27">
         Security Measures
       </h2>
       <p>
@@ -147,7 +147,7 @@ export default function EnglishPrivacy() {
         serves as an indicator for users that their data is being transmitted
         securely and in encrypted form.
       </p>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m24">
+      <h2 className="text-lg font-semibold tracking-tight" id="m24">
         International Data Transfers
       </h2>
       <p>
@@ -198,7 +198,7 @@ export default function EnglishPrivacy() {
           https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection_en?prefLang=de.
         </a>
       </p>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m12">
+      <h2 className="text-lg font-semibold tracking-tight" id="m12">
         General Information on Data Retention and Erasure
       </h2>
       <p>
@@ -269,7 +269,7 @@ export default function EnglishPrivacy() {
         is stored, the triggering event is the time the termination of the
         contract or other end of the legal relationship takes effect.
       </p>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m10">
+      <h2 className="text-lg font-semibold tracking-tight" id="m10">
         Rights of Data Subjects
       </h2>
       <p>
@@ -331,7 +331,7 @@ export default function EnglishPrivacy() {
           of the GDPR.
         </li>
       </ul>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m225">
+      <h2 className="text-lg font-semibold tracking-tight" id="m225">
         Provision of the Online Offering and Web Hosting
       </h2>
       <p>
@@ -470,7 +470,7 @@ export default function EnglishPrivacy() {
           .
         </li>
       </ul>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m134">
+      <h2 className="text-lg font-semibold tracking-tight" id="m134">
         Use of Cookies
       </h2>
       <p>
@@ -539,7 +539,7 @@ export default function EnglishPrivacy() {
           GDPR).
         </li>
       </ul>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m367">
+      <h2 className="text-lg font-semibold tracking-tight" id="m367">
         Registration, Login and User Account
       </h2>
       <p>
@@ -613,7 +613,7 @@ export default function EnglishPrivacy() {
           </span>
         </li>
       </ul>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m432">
+      <h2 className="text-lg font-semibold tracking-tight" id="m432">
         Community Functions
       </h2>
       <p>
@@ -681,7 +681,7 @@ export default function EnglishPrivacy() {
           </span>
         </li>
       </ul>
-      <h2 id="m451" className="text-2xl font-semibold tracking-tight">
+      <h2 id="m451" className="text-lg font-semibold tracking-tight">
         Single Sign-On Login
       </h2>
       <p>
@@ -804,7 +804,7 @@ export default function EnglishPrivacy() {
           Framework (DPF).
         </li>
       </ul>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m182">
+      <h2 className="text-lg font-semibold tracking-tight" id="m182">
         Contact and Inquiry Management
       </h2>
       <p>
@@ -865,7 +865,7 @@ export default function EnglishPrivacy() {
           </span>
         </li>
       </ul>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m263">
+      <h2 className="text-lg font-semibold tracking-tight" id="m263">
         Web Analytics, Monitoring and Optimization
       </h2>
       <p>
@@ -992,7 +992,7 @@ export default function EnglishPrivacy() {
           ).
         </li>
       </ul>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m136">
+      <h2 className="text-lg font-semibold tracking-tight" id="m136">
         Presences on Social Networks (Social Media)
       </h2>
       <p>
@@ -1133,7 +1133,7 @@ export default function EnglishPrivacy() {
           .
         </li>
       </ul>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m15">
+      <h2 className="text-lg font-semibold tracking-tight" id="m15">
         Amendment and Update
       </h2>
       <p>
@@ -1149,7 +1149,7 @@ export default function EnglishPrivacy() {
         change over time and we ask you to check the information before
         contacting us.
       </p>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m42">
+      <h2 className="text-lg font-semibold tracking-tight" id="m42">
         Definitions
       </h2>
       <p>

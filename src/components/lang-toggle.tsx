@@ -25,13 +25,13 @@ export function LanguageToggle() {
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          <Button variant="outline" size="icon">
-            <LanguagesIcon className="h-[1.2rem] w-[1.2rem]" />
+          <Button variant="ghost" size="icon-sm">
+            <LanguagesIcon className="size-4" />
             <span className="sr-only">Toggle language</span>
           </Button>
         }
       />
-      <DropdownMenuContent align="end">
+      <DropdownMenuContent>
         {routing.locales.map((locale) => (
           <DropdownMenuItem
             key={locale}

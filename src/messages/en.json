@@ -18,7 +18,7 @@
   "pages": {
     "about": {
       "title": "About me",
-      "bio": "Hi, I'm Alex. I'm {age} years old and come from North Rhine-Westphalia, Germany.<br></br><br></br> I work as a working student software developer at <netgo>netgo</netgo>. Alongside that, I'm pursuing my Master's degree in Computer Science – Intelligent Systems at <wh>Westfälische Hochschule</wh>.<br></br><br></br> In my free time, I play piano and train Jiu Jitsu, where I hold a 1st Dan and also coach youth.<br></br><br></br>I also work on my own smart home with Home Assistant. My dream is to turn it into an autonomous, intelligent system that regulates itself through AI",
+      "bio": "Hi, I'm Alex. I'm {age} years old and come from North Rhine-Westphalia, Germany.<br></br><br></br> I work as a working student software developer at <netgo>netgo</netgo>. Alongside that, I'm pursuing my Master's degree in Computer Science – Intelligent Systems at <wh>Westfälische Hochschule</wh>.<br></br><br></br> In my free time, I play piano and train Jiu Jitsu, where I hold a 1st Dan and also coach youth.<br></br><br></br>I also work on my own smart home with Home Assistant. My dream is to turn it into an autonomous, intelligent system that regulates itself through AI.",
       "netgo-description": "IT service company and managed service provider from Germany.",
       "netgo-link": "Visit netgo.de",
       "wh-description": "University of Applied Sciences in North Rhine-Westphalia offering various Bachelor's and Master's programs.",
@@ -42,8 +42,11 @@
         "prs": "Total PRs",
         "issues": "Total Issues",
         "contributed": "Contributed to",
-        "top-languages": "Top Languages"
-      }
+        "top-languages": "Top Languages",
+        "languages-unit": "Repositories by main language"
+      },
+      "website": "Website of {name}",
+      "stars": "{count, plural, one {# star} other {# stars}}"
     },
     "guestbook": {
       "title": "Guestbook",
@@ -55,7 +58,8 @@
         "error": {
           "title": "Could not submit message",
           "rate-limit": "You can only post 3 messages every 10 minutes."
-        }
+        },
+        "label": "Message"
       },
       "auth": {
         "sign-in-prompt": "Please sign in to leave a message.",
@@ -63,7 +67,8 @@
         "sign-in-google": "Sign in with Google",
         "signed-in-as": "Signed in as",
         "sign-out": "Sign Out"
-      }
+      },
+      "delete": "Delete message"
     },
     "home": {
       "no-projects": "No projects found.",
@@ -72,7 +77,11 @@
       "name": "Alexander Konietzko",
       "title": "Software Engineer and Computer Science Student",
       "tagline": "Mostly TypeScript and C#, sometimes Go or Rust but preferably things I use myself every day.",
-      "projects": "Projects"
+      "projects": "Projects",
+      "piano": {
+        "label": "Piano, playable with the keys A to K",
+        "hint": "My piano at home can <link>switch on the lights</link>. Play a chord here<keys>, or click the piano and use A to K</keys>."
+      }
     },
     "privacy": {
       "title": "Privacy Policy",

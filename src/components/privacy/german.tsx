@@ -1,7 +1,7 @@
 export default function GermanPrivacy() {
   return (
     <>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m716">
+      <h2 className="text-lg font-semibold tracking-tight" id="m716">
         Präambel
       </h2>
       <p>
@@ -17,7 +17,7 @@ export default function GermanPrivacy() {
       </p>
       <p>Die verwendeten Begriffe sind nicht geschlechtsspezifisch.</p>
       <p>Stand: 1. März 2026</p>
-      <h2 className="text-2xl font-semibold tracking-tight" id="mOverview">
+      <h2 className="text-lg font-semibold tracking-tight" id="mOverview">
         Übersicht der Verarbeitungen
       </h2>
       <p>
@@ -25,7 +25,7 @@ export default function GermanPrivacy() {
         die Zwecke ihrer Verarbeitung zusammen und verweist auf die betroffenen
         Personen.
       </p>
-      <h3 className="text-1xl font-semibold tracking-tight">
+      <h3 className="text-base font-semibold tracking-tight">
         Arten der verarbeiteten Daten
       </h3>
       <ul>
@@ -36,7 +36,7 @@ export default function GermanPrivacy() {
         <li>Meta-, Kommunikations- und Verfahrensdaten.</li>
         <li>Protokolldaten.</li>
       </ul>
-      <h3 className="text-1xl font-semibold tracking-tight">
+      <h3 className="text-base font-semibold tracking-tight">
         Kategorien betroffener Personen
       </h3>
       <ul>
@@ -44,7 +44,7 @@ export default function GermanPrivacy() {
         <li>Nutzer.</li>
         <li>Dritte Personen.</li>
       </ul>
-      <h3 className="text-1xl font-semibold tracking-tight">
+      <h3 className="text-base font-semibold tracking-tight">
         Zwecke der Verarbeitung
       </h3>
       <ul>
@@ -64,7 +64,7 @@ export default function GermanPrivacy() {
         <li>Informationstechnische Infrastruktur.</li>
         <li>Öffentlichkeitsarbeit.</li>
       </ul>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m2427">
+      <h2 className="text-lg font-semibold tracking-tight" id="m2427">
         Maßgebliche Rechtsgrundlagen
       </h2>
       <p>
@@ -123,7 +123,7 @@ export default function GermanPrivacy() {
         einschließlich Profiling. Ferner können Landesdatenschutzgesetze der
         einzelnen Bundesländer zur Anwendung gelangen.
       </p>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m27">
+      <h2 className="text-lg font-semibold tracking-tight" id="m27">
         Sicherheitsmaßnahmen
       </h2>
       <p>
@@ -166,7 +166,7 @@ export default function GermanPrivacy() {
         Indikator für die Nutzer, dass ihre Daten sicher und verschlüsselt
         übertragen werden.
       </p>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m24">
+      <h2 className="text-lg font-semibold tracking-tight" id="m24">
         Internationale Datentransfers
       </h2>
       <p>
@@ -222,7 +222,7 @@ export default function GermanPrivacy() {
           https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection_en?prefLang=de.
         </a>
       </p>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m12">
+      <h2 className="text-lg font-semibold tracking-tight" id="m12">
         Allgemeine Informationen zur Datenspeicherung und Löschung
       </h2>
       <p>
@@ -300,7 +300,7 @@ export default function GermanPrivacy() {
         fristauslösende Ereignis der Zeitpunkt des Wirksamwerdens der Kündigung
         oder sonstige Beendigung des Rechtsverhältnisses.
       </p>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m10">
+      <h2 className="text-lg font-semibold tracking-tight" id="m10">
         Rechte der betroffenen Personen
       </h2>
       <p>
@@ -367,7 +367,7 @@ export default function GermanPrivacy() {
           verstößt.
         </li>
       </ul>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m225">
+      <h2 className="text-lg font-semibold tracking-tight" id="m225">
         Bereitstellung des Onlineangebots und Webhosting
       </h2>
       <p>
@@ -511,7 +511,7 @@ export default function GermanPrivacy() {
           .
         </li>
       </ul>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m134">
+      <h2 className="text-lg font-semibold tracking-tight" id="m134">
         Einsatz von Cookies
       </h2>
       <p>
@@ -588,7 +588,7 @@ export default function GermanPrivacy() {
           1 S. 1 lit. f) DSGVO).
         </li>
       </ul>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m367">
+      <h2 className="text-lg font-semibold tracking-tight" id="m367">
         Registrierung, Anmeldung und Nutzerkonto
       </h2>
       <p>
@@ -667,7 +667,7 @@ export default function GermanPrivacy() {
           </span>
         </li>
       </ul>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m432">
+      <h2 className="text-lg font-semibold tracking-tight" id="m432">
         Community Funktionen
       </h2>
       <p>
@@ -738,7 +738,7 @@ export default function GermanPrivacy() {
           </span>
         </li>
       </ul>
-      <h2 id="m451" className="text-2xl font-semibold tracking-tight">
+      <h2 id="m451" className="text-lg font-semibold tracking-tight">
         Single-Sign-On-Anmeldung
       </h2>
       <p>
@@ -868,7 +868,7 @@ export default function GermanPrivacy() {
           Framework (DPF).
         </li>
       </ul>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m182">
+      <h2 className="text-lg font-semibold tracking-tight" id="m182">
         Kontakt- und Anfrageverwaltung
       </h2>
       <p>
@@ -930,7 +930,7 @@ export default function GermanPrivacy() {
           </span>
         </li>
       </ul>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m263">
+      <h2 className="text-lg font-semibold tracking-tight" id="m263">
         Webanalyse, Monitoring und Optimierung
       </h2>
       <p>
@@ -1066,7 +1066,7 @@ export default function GermanPrivacy() {
           ).
         </li>
       </ul>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m136">
+      <h2 className="text-lg font-semibold tracking-tight" id="m136">
         Präsenzen in sozialen Netzwerken (Social Media)
       </h2>
       <p>
@@ -1213,7 +1213,7 @@ export default function GermanPrivacy() {
           .
         </li>
       </ul>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m15">
+      <h2 className="text-lg font-semibold tracking-tight" id="m15">
         Änderung und Aktualisierung
       </h2>
       <p>
@@ -1230,7 +1230,7 @@ export default function GermanPrivacy() {
         wir zu beachten, dass die Adressen sich über die Zeit ändern können und
         bitten die Angaben vor Kontaktaufnahme zu prüfen.
       </p>
-      <h2 className="text-2xl font-semibold tracking-tight" id="m42">
+      <h2 className="text-lg font-semibold tracking-tight" id="m42">
         Begriffsdefinitionen
       </h2>
       <p>

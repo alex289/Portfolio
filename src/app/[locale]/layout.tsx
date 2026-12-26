@@ -5,7 +5,7 @@ import { ThemeProvider } from '@/components/theme-provider';
 import AnalyticsWrapper from '@/components/analytics';
 import { NextIntlClientProvider } from 'next-intl';
 import { routing } from '@/i18n/routing';
-import { Navbar } from '@/components/navbar';
+import { MobileHeader, MobileTabs, Sidebar } from '@/components/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Metadata } from 'next';
 import { Footer } from '@/components/footer';
@@ -27,7 +27,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   colorScheme: 'light dark',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: light)', color: '#fcfcfd' },
     { media: '(prefers-color-scheme: dark)', color: '#09090b' },
   ],
 };
@@ -110,9 +110,11 @@ export default async function LocaleLayout({
   const locale = await getLocale();
 
   return (
-    <html lang={locale} suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+    <html
+      lang={locale}
+      className={`${geistSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning>
+      <body className="antialiased">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -120,10 +122,16 @@ export default async function LocaleLayout({
           disableTransitionOnChange>
           <NextIntlClientProvider>
             <EasterEgg />
-            <div className="flex min-h-screen flex-col">
-              <Navbar />
-              <main className="flex-1">{children}</main>
-              <Footer />
+            <div className="min-h-dvh md:grid md:grid-cols-[15rem_minmax(0,1fr)]">
+              <Sidebar />
+              <div className="flex min-h-dvh min-w-0 flex-col pb-16 md:pb-0">
+                <MobileHeader />
+                <main className="@container mx-auto w-full max-w-6xl flex-1 px-4 py-5 md:px-8 md:py-8">
+                  {children}
+                </main>
+                <Footer />
+              </div>
+              <MobileTabs />
             </div>
           </NextIntlClientProvider>
           <AnalyticsWrapper />

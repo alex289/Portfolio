@@ -5,7 +5,8 @@ import { getTranslations } from 'next-intl/server';
 import { headers } from 'next/headers';
 import { SignInButtons, UserInfo } from '@/components/guestbook/guestbook-auth';
 import { GuestbookForm } from '@/components/guestbook/guestbook-form';
-import { Separator } from '@/components/ui/separator';
+import { PageHeader } from '@/components/page-header';
+import { Skeleton } from '@/components/ui/skeleton';
 import {
   GuestbookMessagesFeed,
   GuestbookMessagesSkeleton,
@@ -39,21 +40,22 @@ export default async function Guestbook() {
   const t = await getTranslations('pages.guestbook');
 
   return (
-    <section className="mx-auto max-w-4xl px-6 py-8">
-      <h1 className="text-3xl font-bold tracking-tight">{t('title')}</h1>
-      <p className="mt-2 text-muted-foreground">{t('description')}</p>
+    <>
+      <PageHeader title={t('title')} description={t('description')} />
 
-      <div className="mt-8 space-y-6">
-        <Suspense>
-          <GuestbookAuthSection />
-        </Suspense>
+      <div className="grid items-start gap-4 @3xl:grid-cols-[minmax(0,1fr)_21rem]">
+        <div className="rounded-xl border bg-card p-5 shadow-xs @3xl:order-last">
+          <Suspense fallback={<Skeleton className="h-28" />}>
+            <GuestbookAuthSection />
+          </Suspense>
+        </div>
+
+        <section className="rounded-xl border bg-card shadow-xs">
+          <Suspense fallback={<GuestbookMessagesSkeleton />}>
+            <GuestbookMessagesFeed />
+          </Suspense>
+        </section>
       </div>
-
-      <Separator className="my-8" />
-
-      <Suspense fallback={<GuestbookMessagesSkeleton />}>
-        <GuestbookMessagesFeed />
-      </Suspense>
-    </section>
+    </>
   );
 }
