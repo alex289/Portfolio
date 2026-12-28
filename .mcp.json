@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "drizzle": {
-      "type": "stdio",
-      "command": "pnpm",
-      "args": ["exec", "drizzle-kit", "mcp"]
-    }
-  }
-}
