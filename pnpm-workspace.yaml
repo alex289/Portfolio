@@ -1,0 +1,6 @@
+packages:
+  - .
+
+permissions:
+  drizzle-kit:
+    skills: true
