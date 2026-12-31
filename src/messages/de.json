@@ -7,7 +7,13 @@
       "home": "Startseite",
       "about": "Über mich",
       "projects": "Projekte",
-      "guestbook": "Gästebuch"
+      "guestbook": "Gästebuch",
+      "menu": "Navigation",
+      "language": "Sprache wechseln",
+      "theme": "Design wechseln",
+      "light": "Hell",
+      "dark": "Dunkel",
+      "system": "System"
     },
     "footer": {
       "rights": "Alle Rechte vorbehalten.",
@@ -18,7 +24,7 @@
   "pages": {
     "about": {
       "title": "Über mich",
-      "bio": "Hallo, ich bin Alex. Ich bin {age} Jahre alt und komme aus Nordrhein-Westfalen, Deutschland.<br></br><br></br> Ich arbeite als Werksstudent Softwareentwickler bei <netgo>netgo</netgo>. Nebenher studiere ich im Master Informatik – Intelligente Systeme an der <wh>Westfälischen Hochschule</wh>.<br></br><br></br> In meiner Freizeit spiele ich Klavier und trainiere Jiu Jitsu wo ich den 1. Dan habe und außerdem Jugendtrainer bin.<br></br><br></br>Außerdem arbeite ich an meinem eigenen Smart Home mit Home Assistant. Mein Traum ist es, daraus ein autonomes, intelligentes System zu machen, das sich selbstständig durch KI regelt.",
+      "bio": "Hallo, ich bin Alex. Ich bin {age} Jahre alt und komme aus Nordrhein-Westfalen.<br></br><br></br>Ich arbeite als Werkstudent in der Softwareentwicklung bei <netgo>netgo</netgo>. Nebenher studiere ich im Master Informatik – Intelligente Systeme an der <wh>Westfälischen Hochschule</wh>.<br></br><br></br>In meiner Freizeit spiele ich Klavier und trainiere Jiu Jitsu. Dort habe ich den 1. Dan und bin auch als Jugendtrainer aktiv.<br></br><br></br>Zu Hause tüftle ich mit Home Assistant an meinem Smart Home. Mein Ziel ist ein Zuhause, das sich mithilfe von KI selbst steuert.",
       "netgo-description": "IT-Dienstleistungsunternehmen und Managed Service Provider aus Deutschland.",
       "netgo-link": "netgo.de besuchen",
       "wh-description": "Fachhochschule in Nordrhein-Westfalen mit diversen Bachelor- und Masterstudiengängen.",
@@ -32,7 +38,7 @@
     },
     "projects": {
       "title": "Projekte",
-      "description": "Überblick über meine GitHub-Projekte und Statistiken.",
+      "description": "Eine Auswahl meiner Open-Source-Projekte auf GitHub.",
       "no-projects": "Keine Projekte gefunden.",
       "all-repos": "Alle Repositories",
       "stats": {
@@ -43,36 +49,64 @@
         "issues": "Anzahl Issues",
         "contributed": "Beigetragen zu",
         "top-languages": "Meist benutzte Sprachen"
-      }
+      },
+      "website": "Website von {project}",
+      "repos": "Repositories",
+      "search": "Projekte durchsuchen",
+      "marp": "Gemeinsam Markdown-Folien schreiben, live ansehen und mit Git synchronisieren.",
+      "piano": "Ein ESP32 erkennt die Akkorde auf meinem Yamaha P-115 und steuert das Licht über Home Assistant.",
+      "names": {
+        "piano": "Klavier als Lichtschalter",
+        "marp": "MarpCollab",
+        "typst": "Typst-Vorlagen für die WH"
+      },
+      "typst": "Inoffizielle Vorlagen für Haus- und Abschlussarbeiten an der Westfälischen Hochschule.",
+      "clear": "Suche löschen"
     },
     "guestbook": {
       "title": "Gästebuch",
-      "description": "Hinterlasse eine Nachricht oder Feedback zu meinem Portfolio oder meinen Projekten.",
+      "description": "Sag Hallo, erzähl mir von deinem Projekt oder hinterlasse Feedback.",
       "no-messages": "Noch keine Nachrichten.",
       "form": {
         "placeholder": "Schreibe deine Nachricht hier...",
         "submit": "Senden",
         "error": {
           "title": "Nachricht konnte nicht gesendet werden",
-          "rate-limit": "Du kannst nur 3 Nachrichten alle 10 Minuten senden."
-        }
+          "rate-limit": "Du kannst nur 3 Nachrichten alle 10 Minuten senden.",
+          "failed": "Dein Text ist noch da. Bitte versuche es erneut.",
+          "invalid": "Schreibe eine Nachricht mit bis zu 500 Zeichen."
+        },
+        "pending": "Wird gesendet…",
+        "success": "Dein Eintrag wurde veröffentlicht."
       },
       "auth": {
         "sign-in-prompt": "Bitte melde dich an, um eine Nachricht zu hinterlassen.",
         "sign-in-github": "Mit GitHub anmelden",
         "sign-in-google": "Mit Google anmelden",
         "signed-in-as": "Angemeldet als",
-        "sign-out": "Abmelden"
-      }
+        "sign-out": "Abmelden",
+        "last": "Zuletzt verwendet"
+      },
+      "offline": "Das Gästebuch ist gerade offline. Schreib mir gerne eine E-Mail.",
+      "messages": "Nachrichten",
+      "delete": "Nachricht löschen"
     },
     "home": {
+      "intro": "Ich arbeite als Softwareentwickler bei <netgo>netgo</netgo> und studiere Informatik im Master. Meistens schreibe ich TypeScript und C#, manchmal auch Go oder Rust.",
+      "about": "Mehr über mich",
+      "projects": "Projektauswahl",
+      "more-projects": "Alle Projekte",
       "no-projects": "Keine Projekte gefunden.",
-      "more-projects": "Weitere Projekte",
-      "greeting": "Hi, ich bin",
-      "name": "Alexander Konietzko",
-      "title": "Softwareentwickler und Informatikstudent",
-      "tagline": "Meistens TypeScript und C#, manchmal Go oder Rust, aber am liebsten Dinge, die ich selbst täglich benutze.",
-      "projects": "Projekte"
+      "guestbook": "Gästebuch",
+      "invitation": "Schreib mir, woran du gerade arbeitest, oder sag einfach Hallo.",
+      "sign": "Eintrag schreiben",
+      "play-piano": "Klavier spielen",
+      "close-piano": "Klavier schließen",
+      "no-audio": "Audio ist nicht verfügbar.",
+      "light-on": "Licht einschalten",
+      "light-off": "Licht ausschalten",
+      "c-major": "C-Dur",
+      "f-minor": "f-Moll"
     },
     "privacy": {
       "title": "Datenschutzerklärung",

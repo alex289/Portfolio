@@ -1,27 +1,19 @@
 'use client';
 
-import { ModeToggle } from './mode-toggle';
 import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/navigation';
+import { Link, usePathname } from '@/i18n/navigation';
+import { Menu } from 'lucide-react';
+import { ModeToggle } from './mode-toggle';
 import { LanguageToggle } from './lang-toggle';
-import {
-  NavigationMenu,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  navigationMenuTriggerStyle,
-} from '@/components/ui/navigation-menu';
+import { Monogram } from './marks';
 import {
   Sheet,
   SheetClose,
   SheetContent,
   SheetTitle,
   SheetTrigger,
-} from '@/components/ui/sheet';
+} from './ui/sheet';
 import { Button } from './ui/button';
-import { Menu } from 'lucide-react';
-import { ComponentProps } from 'react';
-import { cn } from 'cn';
 
 const navLinks = [
   { href: '/', label: 'home' },
@@ -30,99 +22,79 @@ const navLinks = [
   { href: '/guestbook', label: 'guestbook' },
 ] as const;
 
-export function Navbar() {
+function NavLinks({ mobile = false }: { mobile?: boolean }) {
+  const t = useTranslations('layout.navigation');
+  const pathname = usePathname();
   return (
-    <header className="sticky top-0 z-50 border-b border-border/40 bg-background/80 backdrop-blur-sm">
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <Link href="/" className="text-lg font-semibold tracking-tight">
-          alexander<span className="text-muted-foreground">konietzko</span>
+    <ul
+      className={
+        mobile
+          ? 'flex flex-col gap-6 text-2xl'
+          : 'hidden items-center gap-7 text-[15px] md:flex'
+      }>
+      {navLinks.map(({ href, label }) => {
+        const active = pathname === href;
+        const link = (
+          <Link
+            href={href}
+            aria-current={active ? 'page' : undefined}
+            className="inline-block py-2 font-medium tracking-tight text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-primary">
+            {t(label)}
+          </Link>
+        );
+        return (
+          <li key={href}>
+            {mobile ? <SheetClose nativeButton={false} render={link} /> : link}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+export function Navbar() {
+  const t = useTranslations('layout.navigation');
+  return (
+    <header className="bg-background">
+      <nav
+        className="site-width flex h-18 items-center gap-9 sm:h-22"
+        aria-label={t('menu')}>
+        <Link
+          href="/"
+          aria-label={`Alexander Konietzko – ${t('home')}`}
+          className="w-fit">
+          <Monogram />
         </Link>
-
-        <NavMenu className="hidden md:block" />
-
-        <div className="flex items-center gap-3">
+        <NavLinks />
+        <div className="ml-auto flex items-center">
           <LanguageToggle />
+          <span className="mx-1.5 h-4 w-px bg-border" />
           <ModeToggle />
-
-          <div className="md:hidden">
-            <NavigationSheet />
-          </div>
+          <Sheet>
+            <SheetTrigger
+              render={
+                <Button
+                  className="ml-1 md:hidden"
+                  size="icon"
+                  variant="ghost"
+                  aria-label={t('menu')}
+                  data-umami-event="mobile-menu-click">
+                  <Menu className="size-5" />
+                </Button>
+              }
+            />
+            <SheetContent className="p-6">
+              <SheetTitle>
+                <span className="sr-only">{t('menu')}</span>
+                <Monogram />
+              </SheetTitle>
+              <nav className="mt-8">
+                <NavLinks mobile />
+              </nav>
+            </SheetContent>
+          </Sheet>
         </div>
       </nav>
     </header>
   );
 }
-
-const NavMenu = ({
-  withSheetClose,
-  orientation = 'horizontal',
-  ...props
-}: ComponentProps<typeof NavigationMenu> & { withSheetClose?: boolean }) => {
-  const t = useTranslations('layout.navigation');
-
-  return (
-    <NavigationMenu orientation={orientation} {...props}>
-      <NavigationMenuList
-        className={cn(
-          orientation === 'vertical' &&
-            '-ms-2 flex-col items-start justify-start',
-        )}>
-        {navLinks.map((link) => {
-          const navLink = (
-            <NavigationMenuLink
-              className={navigationMenuTriggerStyle()}
-              render={<Link href={link.href} />}>
-              {t(link.label)}
-            </NavigationMenuLink>
-          );
-
-          return (
-            <NavigationMenuItem key={link.href}>
-              {withSheetClose ? (
-                <SheetClose nativeButton={false} render={navLink} />
-              ) : (
-                navLink
-              )}
-            </NavigationMenuItem>
-          );
-        })}
-      </NavigationMenuList>
-    </NavigationMenu>
-  );
-};
-
-export const NavigationSheet = () => {
-  return (
-    <Sheet>
-      <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
-      <SheetTrigger
-        render={
-          <Button
-            size="icon"
-            variant="outline"
-            data-umami-event="mobile-menu-click">
-            <Menu />
-          </Button>
-        }
-      />
-      <SheetContent className="px-6 py-3">
-        <SheetClose
-          nativeButton={false}
-          render={
-            <Link
-              href="/"
-              className="mt-1 text-lg font-semibold tracking-tight"
-            />
-          }>
-          alexander<span className="text-muted-foreground">konietzko</span>
-        </SheetClose>
-
-        <NavMenu
-          className="mt-6 [&>div]:h-full"
-          orientation="vertical"
-          withSheetClose
-        />
-      </SheetContent>
-    </Sheet>
-  );
-};

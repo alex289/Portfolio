@@ -28,7 +28,7 @@ export const viewport: Viewport = {
   colorScheme: 'light dark',
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#09090b' },
+    { media: '(prefers-color-scheme: dark)', color: '#101018' },
   ],
 };
 
@@ -39,8 +39,10 @@ export function generateStaticParams() {
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const t = await getTranslations('metadata');
+  const website =
+    process.env.NEXT_PUBLIC_WEBSITE_URL || 'https://alexanderkonietzko.com';
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_WEBSITE_URL as string),
+    metadataBase: new URL(website),
     title: {
       default: 'Alexander Konietzko',
       template: '%s | Alexander Konietzko',
@@ -51,7 +53,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: 'Alexander Konietzko',
       description: t('description'),
-      url: process.env.NEXT_PUBLIC_WEBSITE_URL,
+      url: website,
       siteName: 'Alexander Konietzko',
       locale: locale === 'en' ? 'en-US' : 'de-DE',
       type: 'website',
@@ -95,10 +97,10 @@ export async function generateMetadata(): Promise<Metadata> {
       google: 'Ix7FlAE1lxVsGj4EhSc23niVmi9-sLS9MKa0seaDdog',
     },
     alternates: {
-      canonical: process.env.NEXT_PUBLIC_WEBSITE_URL,
+      canonical: website,
       languages: {
-        en: `${process.env.NEXT_PUBLIC_WEBSITE_URL}/en`,
-        de: `${process.env.NEXT_PUBLIC_WEBSITE_URL}/de`,
+        en: `${website}/en`,
+        de: `${website}/de`,
       },
     },
   };
@@ -110,9 +112,11 @@ export default async function LocaleLayout({
   const locale = await getLocale();
 
   return (
-    <html lang={locale} suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+    <html
+      lang={locale}
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body className="font-sans antialiased">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
