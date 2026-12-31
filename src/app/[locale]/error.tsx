@@ -12,11 +12,15 @@ export default function Error({
   const t = useTranslations('pages.error');
 
   return (
-    <section className="mx-auto flex max-w-4xl flex-col items-center justify-center px-6 py-32 text-center">
-      <h1 className="text-6xl font-bold tracking-tight">500</h1>
-      <h2 className="mt-4 text-2xl font-semibold">{t('title')}</h2>
-      <p className="mt-2 max-w-md text-muted-foreground">{t('description')}</p>
-      <Button variant="outline" className="mt-8" onClick={reset}>
+    <section className="animate-fade-up mx-auto flex max-w-3xl flex-col items-start justify-center px-6 py-28 sm:py-36">
+      <p className="font-mono text-xs tracking-wider text-primary">500</p>
+      <h1 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-foreground">
+        {t('title')}
+      </h1>
+      <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+        {t('description')}
+      </p>
+      <Button variant="outline" size="sm" className="mt-6" onClick={reset}>
         {t('retry')}
       </Button>
     </section>
