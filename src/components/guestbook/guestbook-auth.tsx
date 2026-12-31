@@ -23,11 +23,10 @@ export function SignInButtons() {
   }, []);
 
   return (
-    <div className="flex flex-col items-center gap-4 rounded-lg border border-border p-8">
-      <p className="text-muted-foreground">{t('sign-in-prompt')}</p>
-      <div className="flex flex-col gap-3 md:flex-row">
+    <div className="space-y-4">
+      <p className="text-sm text-muted-foreground">{t('sign-in-prompt')}</p>
+      <div className="flex flex-col gap-2">
         <Button
-          className="md:flex-1"
           variant={lastMethod === 'github' ? 'default' : 'outline'}
           onClick={async () =>
             await authClient.signIn.social({
@@ -35,16 +34,15 @@ export function SignInButtons() {
               callbackURL: '/guestbook',
             })
           }>
-          <GitHubIcon className="mr-2" />
+          <GitHubIcon />
           {t('sign-in-github')}
           {lastMethod === 'github' && (
-            <Badge className="ml-2" variant="secondary">
+            <Badge className="ml-1" variant="secondary">
               Last used
             </Badge>
           )}
         </Button>
         <Button
-          className="md:flex-1"
           variant={lastMethod === 'google' ? 'default' : 'outline'}
           onClick={async () =>
             await authClient.signIn.social({
@@ -52,10 +50,10 @@ export function SignInButtons() {
               callbackURL: '/guestbook',
             })
           }>
-          <GoogleIcon className="mr-2" />
+          <GoogleIcon />
           {t('sign-in-google')}
           {lastMethod === 'google' && (
-            <Badge className="ml-2" variant="secondary">
+            <Badge className="ml-1" variant="secondary">
               Last used
             </Badge>
           )}
@@ -74,8 +72,8 @@ export function UserInfo({ user }: { user: User }) {
     router.refresh();
   }
   return (
-    <div className="flex items-center justify-between">
-      <div className="flex items-center gap-2 text-sm text-muted-foreground">
+    <div className="mb-4 flex items-center justify-between gap-2">
+      <div className="flex min-w-0 items-center gap-2.5 text-sm text-muted-foreground">
         <Blobatar
           name={user.name}
           animate="always"
@@ -83,11 +81,13 @@ export function UserInfo({ user }: { user: User }) {
         />
         <span>
           {t('signed-in-as')}{' '}
-          <strong className="text-foreground">{user.name}</strong>
+          <strong className="block font-medium text-foreground">
+            {user.name}
+          </strong>
         </span>
       </div>
       <Button variant="ghost" size="sm" onClick={async () => await logOut()}>
-        <LogOut className="mr-2" />
+        <LogOut />
         {t('sign-out')}
       </Button>
     </div>

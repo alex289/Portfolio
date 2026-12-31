@@ -42,8 +42,11 @@
         "prs": "PRs Insgesamt",
         "issues": "Anzahl Issues",
         "contributed": "Beigetragen zu",
-        "top-languages": "Meist benutzte Sprachen"
-      }
+        "top-languages": "Meist benutzte Sprachen",
+        "languages-unit": "Repositories nach Hauptsprache"
+      },
+      "website": "Website von {name}",
+      "stars": "{count, plural, one {# Stern} other {# Sterne}}"
     },
     "guestbook": {
       "title": "Gästebuch",
@@ -55,7 +58,8 @@
         "error": {
           "title": "Nachricht konnte nicht gesendet werden",
           "rate-limit": "Du kannst nur 3 Nachrichten alle 10 Minuten senden."
-        }
+        },
+        "label": "Nachricht"
       },
       "auth": {
         "sign-in-prompt": "Bitte melde dich an, um eine Nachricht zu hinterlassen.",
@@ -63,7 +67,8 @@
         "sign-in-google": "Mit Google anmelden",
         "signed-in-as": "Angemeldet als",
         "sign-out": "Abmelden"
-      }
+      },
+      "delete": "Nachricht löschen"
     },
     "home": {
       "no-projects": "Keine Projekte gefunden.",
@@ -72,7 +77,11 @@
       "name": "Alexander Konietzko",
       "title": "Softwareentwickler und Informatikstudent",
       "tagline": "Meistens TypeScript und C#, manchmal Go oder Rust, aber am liebsten Dinge, die ich selbst täglich benutze.",
-      "projects": "Projekte"
+      "projects": "Projekte",
+      "piano": {
+        "label": "Klavier, spielbar mit den Tasten A bis K",
+        "hint": "Mein Klavier zu Hause kann <link>das Licht einschalten</link>. Spiel hier einen Akkord<keys> oder klick aufs Klavier und nutze A bis K</keys>."
+      }
     },
     "privacy": {
       "title": "Datenschutzerklärung",

@@ -5,7 +5,7 @@ import { Button } from './ui/button';
 const socialLinks = [
   {
     href: 'https://github.com/alex289',
-    label: 'Github',
+    label: 'GitHub',
     icon: <GitHubIcon />,
   },
   {
@@ -15,29 +15,28 @@ const socialLinks = [
   },
 ] as const;
 
-export default function SocialIcons({ size }: { size?: string }) {
+export default function SocialIcons({ labels }: { labels?: boolean }) {
   return (
-    <div className="flex items-center justify-between">
-      <div className="flex items-center">
-        {socialLinks.map(({ href, label, icon }) => (
-          <Button
-            key={label}
-            size="icon-lg"
-            variant="ghost"
-            className={`transition-colors hover:text-primary ${size}`}
-            nativeButton={false}
-            render={
-              <a
-                aria-label={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-              />
-            }>
-            {icon}
-          </Button>
-        ))}
-      </div>
+    <div className={labels ? 'flex gap-2' : 'flex'}>
+      {socialLinks.map(({ href, label, icon }) => (
+        <Button
+          key={label}
+          size={labels ? 'default' : 'icon-sm'}
+          variant={labels ? 'outline' : 'ghost'}
+          className={labels ? 'bg-card px-3 dark:bg-card' : undefined}
+          nativeButton={false}
+          render={
+            <a
+              aria-label={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+            />
+          }>
+          {icon}
+          {labels && label}
+        </Button>
+      ))}
     </div>
   );
 }

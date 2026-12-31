@@ -7,7 +7,7 @@ import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
-  InputGroupInput,
+  InputGroupTextarea,
 } from '../ui/input-group';
 import { toast } from '../ui/toast';
 
@@ -33,15 +33,21 @@ export function GuestbookForm() {
 
   return (
     <form ref={formRef} action={handleSubmit}>
-      <InputGroup className="h-10">
-        <InputGroupInput
+      <InputGroup>
+        <InputGroupTextarea
           name="message"
+          aria-label={t('label')}
+          className="min-h-24"
           placeholder={t('placeholder')}
           required
           maxLength={500}
         />
-        <InputGroupAddon align="inline-end">
-          <InputGroupButton variant="secondary" size="sm" type="submit">
+        <InputGroupAddon align="block-end">
+          <InputGroupButton
+            variant="default"
+            size="sm"
+            type="submit"
+            className="ml-auto">
             {t('submit')}
           </InputGroupButton>
         </InputGroupAddon>
